@@ -1,1 +1,1 @@
-* [Test link](Functional Overview of TbbTalent software)
+* [[Test link|Functional Overview of TbbTalent software]]
