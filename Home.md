@@ -1,1 +1,1 @@
-Welcome to the tbbtalentv2 wiki!
+* [Test link](wikipage)
