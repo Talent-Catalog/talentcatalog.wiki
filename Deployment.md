@@ -36,4 +36,6 @@ See [this list of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_
 
 ### Health check delay
 
-TBC???
+Our application takes some time starting up. We don't want to start health checks until our software has completed start up. There is a Fargate service configuration parameter called "Health check grace period" which is the number of seconds to wait after starting an instance before starting health checks. It defaults to zero. We have set it to 300 seconds.
+
+To set it, select our service (see [[Monitoring#configuration-and-status]]), then click on Update. Click on "Next Step" until you see "Health check grace period", then set it to the above value.
