@@ -14,6 +14,7 @@ Fargate can nun multiple instances of your software, scaling up and down the num
 
 So from [Fargate's supported configurations](https://aws.amazon.com/fargate/pricing/), we have selected 0.25vCPU and 2Gb of memory.
 This is configured in the task definition of our tasks - "tbb-task-definition". Click on the Task Definition shown for our service (see [[Monitoring#configuration-and-status]]). 
+Note that 0.25vCPU (ie a quarter of a standard CPU) is expressed as 256 CPU units in the task definitions.
 
 
 
