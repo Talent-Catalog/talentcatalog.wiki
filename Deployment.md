@@ -9,7 +9,7 @@ In general we use default configuration values. This section documents changes w
 Fargate can run multiple instances of your software, scaling up and down the number of instances according to demand. We have configured our scaling to be based on CPU usage. This is known as the "scaling policy" of our service.
 
 To set the scaling policy, select our service (see [[Monitoring#configuration-and-status]]), then click on Update. Click on "Next Step" until you see "Set Auto Scaling". Select "Service Auto Scaling" to "Configure Service Auto Scaling to adjust your service’s desired count".
-We have configured minimum of 2 tasks (instances) and a maximum of 4, with an initial desired number of 2. We have added a scaling policy called "CPU Usage" which sets "ECS service metric" to "ECSServiceAverageCPUUtilization" with a target value of 70 (percent of CPU). 
+We have configured minimum of 2 tasks (instances) and a maximum of 4, with an initial desired number of 2. We have added a scaling policy called "CPU Usage" which sets "ECS service metric" to "ECSServiceAverageCPUUtilization" with a target value of 60 (percent of CPU). 
 
 
 ## CPU and Memory
