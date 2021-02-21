@@ -34,7 +34,7 @@ The default was that only HTTP code 200 was treated as a success code. We also u
 
 See [this list of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes).
 
-### Health check delay
+## Health check delay
 
 Our application takes some time starting up. We don't want to start health checks until our software has completed start up. There is a Fargate service configuration parameter called "Health check grace period" which is the number of seconds to wait after starting an instance before starting health checks. It defaults to zero. We have set it to 300 seconds.
 
