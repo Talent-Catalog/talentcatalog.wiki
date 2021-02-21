@@ -3,4 +3,4 @@
 * [[Functional Overview of TbbTalent software]]
 * [[Monitoring]]
 
-[[Configuration]](#anchor-john)
+[Go to johns link](Configuration#anchor-john)
