@@ -34,3 +34,6 @@ The default was that only HTTP code 200 was treated as a success code. We also u
 
 See [this list of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes).
 
+### Health check delay
+
+TBC???
