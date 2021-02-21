@@ -13,7 +13,7 @@ TBC???
 Fargate can nun multiple instances of your software, scaling up and down the number of instances according to demand. We have configured our scaling to be based on CPU usage. Our instances (Spring Boot applications) require a certain amount of memory to run correctly, but can run on a modest amount of CPU. According we have configured each instance to use the minimum CPU made available by Fargate.
 
 So from [Fargate's supported configurations](https://aws.amazon.com/fargate/pricing/), we have selected 0.25vCPU and 2Gb of memory.
-This is configured in the 
+This is configured in the task definition of our tasks - "tbb-task-definition". Click on the Task Definition shown for our service.
 
 
 
