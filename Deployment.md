@@ -9,4 +9,4 @@ In general we use default configuration values. This section documents changes w
 Health checks are carried out by the load balancer on its "target group". The target group represents the balanced instances. 
 You can see our target group by viewing our service and selecting the Details Tab. Click on the target group name to see details of that group
 
-[john was here](#anchor-john)
+(#anchor-john) John was here
