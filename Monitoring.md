@@ -1,4 +1,14 @@
-- [Status and configuration](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details)
-- [Metrics](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#cw:dashboard=ECS)
-- [Health](https://us-east-1.console.aws.amazon.com/ec2/v2/home?region=us-east-1#TargetGroup:targetGroupArn=arn:aws:elasticloadbalancing:us-east-1:968457613372:targetgroup/tg-any-ip-HTTP8080/746acabdf1671c5f) (then click on Monitoring tab). See [this post](https://aws.amazon.com/premiumsupport/knowledge-center/ecs-fargate-health-check-failures/) for troubleshooting health check failures.
-- [Logs](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fecs$252Ftbb-task-definition)
+# Configuration and Status
+
+[ECS Console](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details)
+
+# Metrics
+
+[Cloudwatch ECS Dashboard](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#cw:dashboard=ECS)
+
+# Health
+[Load balancer target group](https://us-east-1.console.aws.amazon.com/ec2/v2/home?region=us-east-1#TargetGroup:targetGroupArn=arn:aws:elasticloadbalancing:us-east-1:968457613372:targetgroup/tg-any-ip-HTTP8080/746acabdf1671c5f) (then click on Monitoring tab). See [this post](https://aws.amazon.com/premiumsupport/knowledge-center/ecs-fargate-health-check-failures/) for troubleshooting health check failures.
+
+# Logs
+
+[Cloudwatch Log groups](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#logsV2:log-groups/log-group/$252Fecs$252Ftbb-task-definition)
