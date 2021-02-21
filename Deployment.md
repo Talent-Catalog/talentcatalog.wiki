@@ -14,7 +14,7 @@ We have configured minimum of 2 tasks (instances) and a maximum of 4, with an in
 
 ## CPU and Memory
 
-Our instances (Spring Boot applications) require a certain amount of memory to run correctly, but can run on a modest amount of CPU. According we have configured each instance to use the minimum CPU made available by Fargate.
+Our instances (Spring Boot applications) require a certain amount of memory to run correctly, but can run on a modest amount of CPU. Accordingly we have configured each instance to use the minimum CPU made available by Fargate.
 
 So from [Fargate's supported configurations](https://aws.amazon.com/fargate/pricing/), we have selected 0.25vCPU and 2Gb of memory.
 This is configured in the task definition of our tasks - "tbb-task-definition". Click on the Task Definition shown for our service (see [[Monitoring#configuration-and-status]]). 
