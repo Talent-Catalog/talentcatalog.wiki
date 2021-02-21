@@ -16,10 +16,14 @@ So from [Fargate's supported configurations](https://aws.amazon.com/fargate/pric
 This is configured in the task definition of our tasks - "tbb-task-definition". Click on the Task Definition shown for our service (see [[Monitoring#configuration-and-status]]). 
 Note that 0.25vCPU (ie a quarter of a standard CPU) is expressed as 256 CPU units in the task definitions.
 
+## Health check delay
+
+Our application takes some time starting up. We don't want to start health checks until our software has completed start up. There is a Fargate service configuration parameter called "Health check grace period" which is the number of seconds to wait after starting an instance before starting health checks. It defaults to zero. We have set it to 300 seconds.
+
+To set it, select our service (see [[Monitoring#configuration-and-status]]), then click on Update. Click on "Next Step" until you see "Health check grace period", then set it to the above value.
 
 
-
-## Health checking
+## Health check configuration
 
 Health checks are carried out by the load balancer on its "target group". The target group represents the balanced instances. 
 
@@ -33,9 +37,3 @@ Interval must be greater than Timeout, so we changed it to 70 seconds.
 The default was that only HTTP code 200 was treated as a success code. We also use code 302, so added that as well.
 
 See [this list of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes).
-
-## Health check delay
-
-Our application takes some time starting up. We don't want to start health checks until our software has completed start up. There is a Fargate service configuration parameter called "Health check grace period" which is the number of seconds to wait after starting an instance before starting health checks. It defaults to zero. We have set it to 300 seconds.
-
-To set it, select our service (see [[Monitoring#configuration-and-status]]), then click on Update. Click on "Next Step" until you see "Health check grace period", then set it to the above value.
