@@ -11,10 +11,9 @@ Registry](https://us-east-1.console.aws.amazon.com/ecr/repositories?region=us-ea
 
 # Moving to production
 
-In order to move it into a production one more step is required to force 
-a redeployment by the 
-[Elastic Container Service](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details). 
-Click on "Update" for the Service and check "Force deployment".
+In order to move a build into a production one more step is required to force 
+a redeployment. Select our service (see [[Monitoring#configuration-and-status]]), 
+click on "Update" and check "Force deployment".
 There is no downtime for users.
 The old version is used until the new version is fully deployed.
 
