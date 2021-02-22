@@ -1,5 +1,23 @@
 Our software runs on Amazon's [Fargate](https://aws.amazon.com/fargate/).
 
+# Building
+
+Pushing to the master branch of our GitHub repository triggers a build 
+on GitHub as defined by the 
+[workflow .github/workflows/tbb-prod-build-deploy.yml](https://github.com/talentbeyondboundaries/tbbtalentv2/actions). 
+
+A successful build will upload a new version to Amazon's AWS [Elastic Container 
+Registry](https://us-east-1.console.aws.amazon.com/ecr/repositories?region=us-east-1).
+
+# Moving to production
+
+In order to move it into a production one more step is required to force 
+a redeployment by the 
+[Elastic Container Service](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details). 
+Click on "Update" for the Service and check "Force deployment".
+There is no downtime for users.
+The old version is used until the new version is fully deployed.
+
 # Configuration
 
 In general we use default configuration values. This section documents changes we have made to the default configuration.
