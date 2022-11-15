@@ -6,5 +6,5 @@
 
 
 # Daily processes (all times UTC)
-* 23:30 - Data base copy to destination partners
 * 00:00 - Notification of watched searches
+* 01:00 - Job sync with Salesforce
