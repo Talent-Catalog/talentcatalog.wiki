@@ -1,5 +1,20 @@
 Our software runs on Amazon's [Fargate](https://aws.amazon.com/fargate/).
 
+# Urls
+
+The url is tctalent.org - which stands for Talent Catalog Talent
+
+The url used to be tbbtalent.org but we moved away from that TBB branded url to reflect the open access to the Talent Catalog resource to partners other than just TBB.
+
+However, there are many tbbtalent.org links out there, so we have configured all tbbtalent.org links to automatically redirect to an equivalent tctalent.org link. This redirection is managed by AWS using Cloudfront, the Load Balancer and an S3 static redirecting website. 
+
+See 
+* https://www.fernandomc.com/posts/serverless-domain-forwarding-aws/
+* https://docs.aws.amazon.com/AmazonS3/latest/userguide/website-hosting-custom-domain-walkthrough.html 
+* https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/
+
+The certificate for tbbtalent.org (and *.tbbtalent.org) is installed both on Cloudfront and also on the Elastic Load Balancer.
+
 # Building
 
 Pushing to the master branch of our GitHub repository triggers a build 
