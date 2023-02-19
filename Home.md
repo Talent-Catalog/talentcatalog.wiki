@@ -1,4 +1,4 @@
-# TBB Talent Software Overview
+# Talent Catalog Software Overview
 * [[Architecture]]
 * [Contributing](https://github.com/talentbeyondboundaries/tbbtalentv2/blob/master/CONTRIBUTING.md)
 * [[Deployment]]
