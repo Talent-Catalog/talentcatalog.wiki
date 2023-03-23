@@ -1,6 +1,8 @@
 # Configuration and Status
 
-[ECS Console](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details)
+[Production ECS Console](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters/new-tbb-cluster/services/tbb-service-with-lb/details)
+
+[Test ECS Console](https://us-east-1.console.aws.amazon.com/ecs/v2/clusters/tctalent-test/services/tctalent-test/health?region=us-east-1)
 
 # Metrics
 
