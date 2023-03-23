@@ -2,7 +2,10 @@ Our software runs on Amazon's [Fargate](https://aws.amazon.com/fargate/).
 
 # Environments
 
-There are two running systems on AWS: the test environment and the production environment.
+There are two running systems on AWS: the test environment (AWS account 231168606641) and the production environment (AWS account 968457613372).
+
+* Production environment: https://tctalent.org/
+* Test environment: https://tctalent-test.org/
 
 # Urls
 
