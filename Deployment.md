@@ -33,7 +33,7 @@ on GitHub as defined by the
 [workflow .github/workflows/tbb-test-build-deploy.yml](https://github.com/talentbeyondboundaries/tbbtalentv2/actions/workflows/tbb-test-build-deploy.yml). 
 
 A successful build will upload a new version to Amazon's AWS Elastic Container 
-Registry of the production or test environment. The relevant service will need to updated, forcing a redeployment of the new build in order to run.
+Registry of the production or test environment. The relevant service will need to be updated, forcing a redeployment so that the new build is running.
 
 # Moving to production
 
