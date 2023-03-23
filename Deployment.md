@@ -28,8 +28,12 @@ Pushing to the master branch of our GitHub repository triggers a build
 on GitHub as defined by the 
 [workflow .github/workflows/tbb-prod-build-deploy.yml](https://github.com/talentbeyondboundaries/tbbtalentv2/actions). 
 
-A successful build will upload a new version to Amazon's AWS [Elastic Container 
-Registry](https://us-east-1.console.aws.amazon.com/ecr/repositories?region=us-east-1).
+Pushing to the staging branch of our GitHub repository triggers a build 
+on GitHub as defined by the 
+[workflow .github/workflows/tbb-test-build-deploy.yml](https://github.com/talentbeyondboundaries/tbbtalentv2/actions). 
+
+A successful build will upload a new version to Amazon's AWS Elastic Container 
+Registry of the production or test environment. The relevant service will need to updated, forcing a redeployment of the new build in order to run.
 
 # Moving to production
 
