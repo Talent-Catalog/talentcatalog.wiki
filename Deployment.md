@@ -1,5 +1,9 @@
 Our software runs on Amazon's [Fargate](https://aws.amazon.com/fargate/).
 
+# Environments
+
+There are two running systems running on AWS: the test environment and the production environment.
+
 # Urls
 
 The Talent Catalog's url is tctalent.org - which stands for Talent Catalog Talent
