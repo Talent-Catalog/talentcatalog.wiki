@@ -2,7 +2,7 @@ Our software runs on Amazon's [Fargate](https://aws.amazon.com/fargate/).
 
 # Environments
 
-There are two running systems running on AWS: the test environment and the production environment.
+There are two running systems on AWS: the test environment and the production environment.
 
 # Urls
 
