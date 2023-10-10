@@ -6,6 +6,7 @@
 
 * Ensure release notes are up to date with all the changes and enhancements included in this release.
 * Include any library version updates in developer notes.
+* Distribute the final release notes to users, notifying them of the upcoming release.
 
 **Freeze Staging Environment**
 
@@ -27,7 +28,9 @@
 
 **Restart AWS Production Service**
 
+* Notify users that the service will be restarted.
 * Perform the necessary steps to restart the production deployment.
+* Notify users that the service has been restarted.
 
 ## Post-Release
 
