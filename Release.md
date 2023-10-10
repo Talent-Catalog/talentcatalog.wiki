@@ -5,7 +5,7 @@
 **Release Notes**
 
 * Ensure release notes are up to date with all the changes and enhancements included in this release.
-* Remember to include any library version updates in developer notes.
+* Include any library version updates in developer notes.
 
 **Freeze Staging Environment**
 
