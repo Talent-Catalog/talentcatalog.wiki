@@ -2,7 +2,7 @@
 
 ## Pre-Release
 
-### Release Notes
+**Release Notes**
 
 * Ensure release notes are up to date with all the changes and enhancements included in this release.
 * Remember to include library versions updates in developer notes.
