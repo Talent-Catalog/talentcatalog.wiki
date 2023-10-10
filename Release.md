@@ -23,7 +23,7 @@
 
 **Confirm AWS Task Definition**
 
-* Prior to restarting the AWS services verify that it is correctly pointing to the correct task definition for the release.
+* Prior to restarting the AWS service verify that it is correctly pointing to the correct task definition for the release.
 
 **Restart AWS Production Service**
 
