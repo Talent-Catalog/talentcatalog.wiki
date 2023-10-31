@@ -6,11 +6,15 @@ The sprint work of team members (on the staging branch) can continue, while anot
 
 A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. But changes in staging are yet unstable. You may then branch off a hotfix branch and start fixing the problem:
 
-`# git checkout -b hotfix-2.1.1 master`
+```
+# git checkout -b hotfix-2.1.1 master
+```
 
 Then, fix the bug and commit the fix in one or more separate commits.
 
-`# git commit -m "Fixed sever production problem"`
+```
+# git commit -m "Fixed sever production problem"
+```
 
 ## Finishing a hotfix branch
 
