@@ -1,4 +1,4 @@
-Hotfix branches are to prepare an unplanned release to production. You should use them when it is necessary to act immediately upon an undesired state of a live production version. For example, when a critical bug in production must be resolved immediately.
+Hotfix branches are used for preparing an unplanned release to production. You should use them when it is necessary to act immediately upon an undesired state of a live production version. For example, when a critical bug in production must be resolved immediately.
 
 The sprint work of team members (on the staging branch) can continue, while another team member is preparing a quick production fix.
 
