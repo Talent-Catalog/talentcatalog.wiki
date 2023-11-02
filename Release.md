@@ -79,6 +79,7 @@ First, update master and tag the release:
 # git checkout master
 # git merge --no-ff hotfix-2.1.1
 # git tag -a 2.1.1
+# git push origin master --tags
 ```
 
 Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
@@ -88,6 +89,7 @@ Next, include the fix in staging too:
 ```
 # git checkout staging
 # git merge --no-ff hotfix-2.1.1
+# git push origin staging
 ```
 Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
 
