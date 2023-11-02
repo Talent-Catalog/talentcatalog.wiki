@@ -63,11 +63,13 @@ A hotfix branch is created from master. For example, say version 2.1.0 is curren
 ```
 or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
 
-Then, fix the bug and commit the fix in one or more separate commits.
+Then, fix the bug and commit the fix in one or more separate commits and push your changes up to GitHub.
 
 ```
 # git commit -m "Fixed severe production problem"
+# git push origin hotfix-2.1.1
 ```
+
 or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
 
 
@@ -89,21 +91,13 @@ Or in Intellij, switch to master branch, and select Git|Merge from the menu and 
 
 ## Create a pull request for the hotfix branch into staging
 
-Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to the remote repository:
-
-```
-# git push origin hotfix-2.1.1
-```
-
-Or in Intellij, switch to hotfix-2.1.1 branch, and select Git | Push from the menu to push up to the Git server.
-
-Next, navigate to the Talent Catalog repository on GitHub and locate the [branches](https://github.com/Talent-Catalog/talentcatalog/branches) section.
+Navigate to the Talent Catalog repository on GitHub and locate the [branches](https://github.com/Talent-Catalog/talentcatalog/branches) section.
 
 Click on the "New pull request" button next to the hotfix-2.1.1 branch.
 
 On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1 branch.
 
-Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the changes you've made to address the hotfix. Then, click on the "Create pull request" button.
+Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the production issue and the changes you've made to address it in the hotfix. Then, click on the "Create pull request" button.
 
 
 ## Closing the hotfix branch
