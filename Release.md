@@ -60,12 +60,14 @@ A hotfix branch is created from master. For example, say version 2.1.0 is curren
 ```
 # git checkout -b hotfix-2.1.1 master
 ```
+or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
 
 Then, fix the bug and commit the fix in one or more separate commits.
 
 ```
 # git commit -m "Fixed sever production problem"
 ```
+or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
 
 ## Finishing a hotfix branch
 
@@ -79,12 +81,15 @@ First, update master and tag the release:
 # git tag -a 2.1.1
 ```
 
+Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
+
 Next, include the fix in staging too:
 
 ```
 # git checkout staging
 # git merge --no-ff hotfix-2.1.1
 ```
+Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
 
 Finally, remove the temporary branch:
 
