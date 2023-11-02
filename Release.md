@@ -89,7 +89,7 @@ Or in Intellij, switch to master branch, and select Git|Merge from the menu and 
 
 ## Create a pull request for the hotfix branch into staging
 
-Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to your remote repository:
+Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to the remote repository:
 
 ```
 # git push origin hotfix-2.1.1
