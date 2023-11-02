@@ -87,13 +87,6 @@ First, update master and tag the release:
 Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
 
 
-## Open a Git issue for the hotfix
-
-Go to GitHub and navigate to the Talent Catalog repository [issues](https://github.com/Talent-Catalog/talentcatalog/issues).
-
-Create a new issue and provide full details about the hotfix.
-
-
 ## Create a pull request for the hotfix branch into staging
 
 Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to your remote repository:
@@ -104,17 +97,20 @@ Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to y
 
 Or in Intellij, switch to hotfix-2.1.1 branch, and select Git | Push from the menu to push up to the Git server.
 
-On GitHub navigate to the Talent Catalog repository [branches](https://github.com/Talent-Catalog/talentcatalog/branches).
+Next, navigate to the Talent Catalog repository on GitHub and locate the [branches](https://github.com/Talent-Catalog/talentcatalog/branches) section.
 
-Click on the "New pull request" button next to the hotfix-2.1.1 branch selection.
+Click on the "New pull request" button next to the hotfix-2.1.1 branch.
 
-On the compare page, make sure the base repository branch is set to the staging branch. Ensure the head repository branch is set to the hotfix-2.1.1 branch.
+On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1 branch.
 
-Review the changes that will be included in the pull request. Ensure they are correct.
+Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the changes you've made to address the hotfix. Then, click on the "Create pull request" button.
 
-Give your pull request a title and description to explain the changes. Then click on the "Create pull request" button.
 
-The pull request will be created for team review. When approved, merge the pull request into the staging branch and delete the hotfix-2.1.1 branch to complete the workflow.
+## Closing the hotfix branch
+
+The pull request will be generated for team review. Once it's approved, proceed to merge the pull request into the staging branch in the usual way. 
+
+After merging, you can safely delete the hotfix-2.1.1 branch to complete the workflow.
 
 
 
