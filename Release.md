@@ -34,6 +34,10 @@
 
 ## Post-Release
 
+** Confirm External System Connections**
+
+Verify the Talent Catalog service is connected to Salesforce and Elasticsearch.
+
 **Re-index Production Elastic Search Cluster**
 
 * If necessary, execute the re-indexing process on the production elastic search cluster using the esload?reset system API
