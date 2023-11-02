@@ -53,7 +53,8 @@ Hotfix branches are used for preparing an unplanned release to production. You s
 
 The sprint work of team members (on the staging branch) can continue, while another team member is preparing a quick production fix.
 
-## Preparing the hotfix branch
+
+## Prepare the hotfix branch
 
 A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. But changes in staging are yet unstable. You may then branch off a hotfix branch and start fixing the problem:
 
@@ -65,11 +66,12 @@ or in Intellij, click on drop down of branches, click on master, then click on "
 Then, fix the bug and commit the fix in one or more separate commits.
 
 ```
-# git commit -m "Fixed sever production problem"
+# git commit -m "Fixed severe production problem"
 ```
 or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
 
-## Finishing a hotfix branch
+
+## Merge the hotfix branch into master
 
 When the fix is ready and tested, the hotfix branch needs to be merged back into master, but also needs to be merged back into staging, in order to safeguard that the fix is included in the next release as well.
 
@@ -84,18 +86,35 @@ First, update master and tag the release:
 
 Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
 
-Next, include the fix in staging too:
+
+## Open a Git issue for the hotfix
+
+Go to GitHub and navigate to the Talent Catalog repository [issues](https://github.com/Talent-Catalog/talentcatalog/issues).
+
+Create a new issue and provide full details about the hotfix.
+
+
+## Create a pull request for the hotfix branch into staging
+
+Before creating a pull request, make sure the hotfix-2.1.1 branch is pushed to your remote repository:
 
 ```
-# git checkout staging
-# git merge --no-ff hotfix-2.1.1
-# git push origin staging
+# git push origin hotfix-2.1.1
 ```
-Or in Intellij, switch to master branch, and select Git|Merge from the menu and select the hotfix branch from the drop down. Then select Git | Push from the menu to push up to the Git server.
 
-Finally, remove the temporary branch:
+Or in Intellij, switch to hotfix-2.1.1 branch, and select Git | Push from the menu to push up to the Git server.
 
-```
-# git branch -d hotfix-2.1.1
-```
+On GitHub navigate to the Talent Catalog repository [branches](https://github.com/Talent-Catalog/talentcatalog/branches).
+
+Click on the "New pull request" button next to the hotfix-2.1.1 branch selection.
+
+On the compare page, make sure the base repository branch is set to the staging branch. Ensure the head repository branch is set to the hotfix-2.1.1 branch.
+
+Review the changes that will be included in the pull request. Ensure they are correct.
+
+Give your pull request a title and description to explain the changes. Then click on the "Create pull request" button.
+
+The pull request will be created for team review. When approved, merge the pull request into the staging branch and delete the hotfix-2.1.1 branch to complete the workflow.
+
+
 
