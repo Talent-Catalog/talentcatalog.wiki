@@ -34,7 +34,7 @@
 
 ## Post-Release
 
-** Confirm External System Connections**
+**Confirm External System Connections**
 
 Verify the Talent Catalog service is connected to Salesforce and Elasticsearch.
 
