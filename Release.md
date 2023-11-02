@@ -97,7 +97,7 @@ Click on the "New pull request" button next to the hotfix-2.1.1 branch.
 
 On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1 branch.
 
-Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the production issue and the changes you've made to address it in the hotfix. Then, click on the "Create pull request" button.
+Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the production issue and the changes you've made in the hotfix to resolve it. Then, click on the "Create pull request" button.
 
 
 ## Closing the hotfix branch
