@@ -4,3 +4,4 @@
 * [[Deployment]]
 * [[Functional Overview of Talent Catalog software]]
 * [[Monitoring]]
+* [[Release]]
