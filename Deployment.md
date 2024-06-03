@@ -10,7 +10,7 @@ There are two running systems on AWS: the test environment (AWS account 23116860
 ## Test (aka Staging)
 * Test environment domain: tctalent-test.org
 
-The test environment uses the Sandbox of the production Salesforce. On your personal dev machines, you will also be pointed to this sandbox. To log in to the Sandbox, go to Setup on the production Salesforce and type in sandbox. Then click on the Login link for the displayed Sandbox. You can use your production password to log in to the sandbox.
+The test environment uses the Sandbox of the production Salesforce. On your personal dev machines, you will also be pointed to this sandbox. To log in to the Sandbox, go to Setup on the production Salesforce and type in sandbox. Then click on the Login link for the displayed Sandbox. 
 
 # Urls
 
