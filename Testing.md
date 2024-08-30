@@ -1,4 +1,5 @@
 # Unit Testing
+Terminology: stubs, spies, mocks etc - see https://martinfowler.com/bliki/TestDouble.html
 ## Angular Unit Testing
 See https://v17.angular.io/guide/testing
 
