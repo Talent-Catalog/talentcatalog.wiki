@@ -4,6 +4,9 @@ See https://v17.angular.io/guide/testing
 
 It uses Jasmine: https://jasmine.github.io/
 
+### Testing components
+https://v17.angular.io/guide/testing-components-basics
+
 ### HTTP Testing
 See https://v17.angular.io/guide/http-test-requests
 
