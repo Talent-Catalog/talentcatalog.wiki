@@ -3,7 +3,9 @@ Terminology: stubs, spies, mocks etc - see https://martinfowler.com/bliki/TestDo
 ## Angular Unit Testing
 See https://v17.angular.io/guide/testing
 
-It uses Jasmine: https://jasmine.github.io/
+It uses Jasmine: https://jasmine.github.io/.
+
+For doc on methods see https://jasmine.github.io/api/5.2/jasmine
 
 ### Testing components
 https://v17.angular.io/guide/testing-components-basics
