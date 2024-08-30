@@ -7,5 +7,8 @@ It uses Jasmine: https://jasmine.github.io/
 ### HTTP Testing
 See https://v17.angular.io/guide/http-test-requests
 
+### Testing Services
+See https://v17.angular.io/guide/testing-services
+
 ## Spring Unit Testing
 ???
