@@ -7,6 +7,11 @@ It uses Jasmine: https://jasmine.github.io/.
 
 For doc on methods see https://jasmine.github.io/api/5.2/jasmine
 
+Warning: sometimes my new tests would fail with a weird error related to Local Storage having a null config. I could fix it by adding
+```LocalStorageModule.forRoot({})```
+to the TestBed configuration imports.
+
+
 ### Testing components
 https://v17.angular.io/guide/testing-components-basics
 
