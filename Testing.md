@@ -11,6 +11,12 @@ Warning: sometimes my new tests would fail with a weird error related to Local S
 ```LocalStorageModule.forRoot({})```
 to the TestBed configuration imports.
 
+### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
+You can skip specific test cases or test suites by prefixing them with x:
+
+* xit(): Skips a specific test.
+* xdescribe(): Skips an entire suite of tests.
+
 
 ### Testing components
 https://v17.angular.io/guide/testing-components-basics
