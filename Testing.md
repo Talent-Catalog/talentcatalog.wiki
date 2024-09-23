@@ -7,6 +7,13 @@ It uses Jasmine: https://jasmine.github.io/.
 
 For doc on methods see https://jasmine.github.io/api/5.2/jasmine
 
+## Tests failing for strange reasons?
+Mostly tests will fail because your logic has changed and a test does not get what it expects.
+
+But sometimes test will fail because you have added new dependencies to your component, or you are calling new methods. 
+Then you can get strange errors. Here are some examples and possible fixes:
+
+### _"Null config"_
 Warning: sometimes my new tests would fail with a weird error related to Local Storage having a null config. I could fix it by adding
 ```LocalStorageModule.forRoot({})```
 to the TestBed configuration imports.
