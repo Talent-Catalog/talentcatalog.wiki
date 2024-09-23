@@ -23,6 +23,10 @@ You need to add an import into TestBed for something that your component depends
       })
 `
 
+### _"Error: NG0302: The pipe 'translate' could not be found"_
+You need to add TranslateModule.forRoot({}) to your imports
+
+
 ### _"Null config"_
 Warning: sometimes my new tests would fail with a weird error related to Local Storage having a null config. I could fix it by adding
 ```LocalStorageModule.forRoot({})```
