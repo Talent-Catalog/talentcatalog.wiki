@@ -13,6 +13,16 @@ Mostly tests will fail because your logic has changed and a test does not get wh
 But sometimes test will fail because you have added new dependencies to your component, or you are calling new methods. 
 Then you can get strange errors. Here are some examples and possible fixes:
 
+### _"NullInjectorError: No provider for HttpClient!"_
+
+You need to add an import into TestBed for something that your component depends on. For example, HttpClientTestingModule in this case.
+
+`    await TestBed.configureTestingModule({
+      declarations: [ ChatsWithPostsComponent, ChatsComponent, ViewChatPostsComponent, ViewPostComponent, CreateUpdatePostComponent ],
+      imports: [HttpClientTestingModule...]
+      })
+`
+
 ### _"Null config"_
 Warning: sometimes my new tests would fail with a weird error related to Local Storage having a null config. I could fix it by adding
 ```LocalStorageModule.forRoot({})```
