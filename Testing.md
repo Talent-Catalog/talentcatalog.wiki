@@ -19,7 +19,7 @@ You can skip specific test cases or test suites by prefixing them with x:
 ## Tests failing for strange reasons?
 Mostly tests will fail because your logic has changed and a test does not get what it expects.
 
-But sometimes test will fail because you have added new dependencies to your component, or you are calling new methods. 
+But sometimes a test will fail because you have added new dependencies to your component, or you are calling new methods that the test calls. 
 Then you can get strange errors. Here are some examples and possible fixes:
 
 ### _"NullInjectorError: No provider for HttpClient!"_
