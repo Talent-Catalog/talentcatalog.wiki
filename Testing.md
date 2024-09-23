@@ -32,6 +32,14 @@ Warning: sometimes my new tests would fail with a weird error related to Local S
 ```LocalStorageModule.forRoot({})```
 to the TestBed configuration imports.
 
+### _"TypeError: this.chatService.combineChatReadStatuses is not a function"_
+You have added a new method to a mocked up object (ChatService in this example) which is called during the test.
+You need to add the method to the mocked up methods.
+
+`
+chatService = jasmine.createSpyObj('ChatService', ['combineChatReadStatuses',...])
+`
+
 ### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
 You can skip specific test cases or test suites by prefixing them with x:
 
