@@ -36,6 +36,8 @@ to the TestBed configuration imports.
 You have added a new method to a mocked up object (ChatService in this example) which is called during the test.
 You need to add the method to the mocked up methods.
 
+For example:
+
 `
 chatService = jasmine.createSpyObj('ChatService', ['combineChatReadStatuses',...])
 `
