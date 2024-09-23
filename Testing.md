@@ -7,6 +7,15 @@ It uses Jasmine: https://jasmine.github.io/.
 
 For doc on methods see https://jasmine.github.io/api/5.2/jasmine
 
+## Disabling tests
+
+### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
+You can skip specific test cases or test suites by prefixing them with x:
+
+* xit(): Skips a specific test.
+* xdescribe(): Skips an entire suite of tests.
+
+
 ## Tests failing for strange reasons?
 Mostly tests will fail because your logic has changed and a test does not get what it expects.
 
@@ -42,14 +51,7 @@ For example:
 chatService = jasmine.createSpyObj('ChatService', ['combineChatReadStatuses',...])
 `
 
-### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
-You can skip specific test cases or test suites by prefixing them with x:
-
-* xit(): Skips a specific test.
-* xdescribe(): Skips an entire suite of tests.
-
-
-### Testing components
+## Testing components
 https://v17.angular.io/guide/testing-components-basics
 
 and
@@ -58,7 +60,7 @@ https://v17.angular.io/guide/testing-components-scenarios
 
 For most of our components (which use services) look at https://v17.angular.io/guide/testing-components-scenarios#component-with-a-dependency
 
-### HTTP Testing
+## HTTP Testing
 See https://v17.angular.io/guide/http-test-requests
 
 ### Testing Services
