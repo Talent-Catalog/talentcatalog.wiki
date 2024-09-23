@@ -37,9 +37,8 @@ You need to add TranslateModule.forRoot({}) to your imports
 
 
 ### _"Null config"_
-Warning: sometimes my new tests would fail with a weird error related to Local Storage having a null config. I could fix it by adding
-```LocalStorageModule.forRoot({})```
-to the TestBed configuration imports.
+Some modules don't handle null configs. Then you need to pass them an empty config. For example, if your component uses Local Storage, you need to configure it in the TestBed imports with an empty config. 
+For example add ```LocalStorageModule.forRoot({})``` to the TestBed configuration imports.
 
 ### _"TypeError: this.chatService.combineChatReadStatuses is not a function"_
 You have added a new method to a mocked up object (ChatService in this example) which is called during the test.
