@@ -35,7 +35,10 @@ You need to add an import into TestBed for something that your component depends
 ### _"Error: NG0302: The pipe 'translate' could not be found"_
 You need to add TranslateModule.forRoot({}) to your imports
 
-
+### _"Fixing ERROR: ['NG0303: Can't bind to]"_
+This can be fixed by:
+Adding schemas: [ CUSTOM_ELEMENTS_SCHEMA ] to every component or module 
+[More details](https://stackoverflow.com/questions/39428132/custom-elements-schema-added-to-ngmodule-schemas-still-showing-error)
 ### _"Null config"_
 Some modules don't handle null configs. Then you need to pass them an empty config. For example, if your component uses Local Storage, you need to configure it in the TestBed imports with an empty config. 
 For example add ```LocalStorageModule.forRoot({})``` to the TestBed configuration imports.
