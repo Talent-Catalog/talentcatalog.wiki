@@ -1,5 +1,6 @@
 # Release Notes
 * https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_2.html
+* https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_1.html
 
 # Release Runbook
 
