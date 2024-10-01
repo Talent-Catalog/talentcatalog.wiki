@@ -1,3 +1,6 @@
+# Release Notes
+* https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_2.html
+
 # Release Runbook
 
 ## Pre-Release
