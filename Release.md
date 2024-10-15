@@ -111,4 +111,53 @@ The pull request will be generated for team review. Once it's approved, proceed 
 After merging, you can safely delete the hotfix-2.1.1 branch to complete the workflow.
 
 
+# Cherry-picking Changes from Staging to a Hotfix Branch
+
+Sometimes, after changes are committed to a branch opened against the **staging** branch, it becomes necessary to release those changes into **production** immediately without waiting for the next full release. In such cases, the required changes can be cherry-picked from **staging** into a **hotfix branch** taken off of **master**. 
+
+This process is typically used when a feature or fix committed to staging is deemed critical enough to warrant a production release ahead of schedule.
+
+## Prepare the Hotfix Branch
+
+To begin, create a **hotfix branch** from the `master` branch, just as you would with any hotfix. This branch will be used to isolate the urgent changes and push them to production. 
+
+For example, if version `2.2.2` is currently running in production but you need to release a feature or fix from staging, you would create a new hotfix branch as follows:
+
+```bash
+# git checkout -b hotfix-2.2.2-<descriptive-name-of-changes> master
+```
+Or, in IntelliJ, click on the drop-down of branches, select `master`, then click on "New branch from master."
+
+## Cherry-pick Changes from Staging (in IntelliJ)
+
+Below is the process for cherry-picking changes using IntelliJ.
+
+### Identify the Commits to Cherry-pick from your Feature Branch
+
+In IntelliJ, use the branch selector to find and check out the desired feature branch. Once the branch is checked out, pull any latest updates by selecting Git -> Pull. 
+
+Then, in the **Git tool window** select the **Log** tab, then find and select the relevant feature branch from the list of branches. Browse through the commit history and identify the specific commits to cherry-pick.
+
+### Switch to the Hotfix Branch and Cherry-pick the Commits
+
+Next, switch to your **hotfix branch** that you created from master a few steps prior.
+
+With the hotfix branch checked out, return to the **Git Log** window, right-click on the desired commit and choose **Cherry-pick** from the context menu. If you need to cherry-pick multiple commits, you can select them by holding down `Ctrl` (Windows/Linux) or `Cmd` (Mac) while clicking, then right-click and choose **Cherry-pick**.
+
+### Resolve Conflicts (if any)
+
+If there are any conflicts during the cherry-pick process, IntelliJ will notify you. You can resolve these conflicts using IntelliJ’s **Merge Conflicts** tool. After resolving the conflicts, to continue the cherry-pick, select **Continue Cherry-pick** from the notification or through the **Git** menu.
+
+### Push the Changes to GitHub
+
+Once the cherry-pick operation is complete and any conflicts have been resolved, you can push the changes to GitHub. Use **Git -> Push** to push the changes in the hotfix branch to the remote repository.
+
+
+## Merge the Hotfix Branch into Master
+
+Once the cherry-picked changes have been tested and validated in the **hotfix branch**, they can be merged into **master** to deploy the fix or feature to production.
+
+In IntelliJ, switch to the `master` branch, use the **Merge** option from the Git menu to merge the hotfix branch, and then **Push** the changes to the remote repository.
+
+
 
