@@ -111,7 +111,7 @@ The pull request will be generated for team review. Once it's approved, proceed 
 After merging, you can safely delete the hotfix-2.1.1 branch to complete the workflow.
 
 
-# Cherry-picking Changes from Staging to a Hotfix Branch
+# Cherry-picking Hot-fixes
 
 Sometimes, after changes are committed to a branch opened against the **staging** branch, it becomes necessary to release those changes into **production** immediately without waiting for the next full release. In such cases, the required changes can be cherry-picked from **staging** into a **hotfix branch** taken off of **master**. 
 
@@ -128,7 +128,7 @@ For example, if version `2.2.2` is currently running in production but you need 
 ```
 Or, in IntelliJ, click on the drop-down of branches, select `master`, then click on "New branch from master."
 
-## Cherry-pick Changes from Staging (in IntelliJ)
+## Cherry-pick Changes from Staging
 
 Below is the process for cherry-picking changes using IntelliJ.
 
