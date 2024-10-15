@@ -132,23 +132,23 @@ Or, in IntelliJ, click on the drop-down of branches, select `master`, then click
 
 Below is the process for cherry-picking changes using IntelliJ.
 
-### Identify the Commits to Cherry-pick from your Feature Branch
+**1. Identify the Commits to Cherry-pick from your Feature Branch**
 
 In IntelliJ, use the branch selector to find and check out the desired feature branch. Once the branch is checked out, pull any latest updates by selecting Git -> Pull. 
 
 Then, in the **Git tool window** select the **Log** tab, then find and select the relevant feature branch from the list of branches. Browse through the commit history and identify the specific commits to cherry-pick.
 
-### Switch to the Hotfix Branch and Cherry-pick the Commits
+**2. Switch to the Hotfix Branch and Cherry-pick the Commits**
 
 Next, switch to your **hotfix branch** that you created from master a few steps prior.
 
 With the hotfix branch checked out, return to the **Git Log** window, right-click on the desired commit and choose **Cherry-pick** from the context menu. If you need to cherry-pick multiple commits, you can select them by holding down `Ctrl` (Windows/Linux) or `Cmd` (Mac) while clicking, then right-click and choose **Cherry-pick**.
 
-### Resolve Conflicts (if any)
+**3. Resolve Conflicts (if any)**
 
 If there are any conflicts during the cherry-pick process, IntelliJ will notify you. You can resolve these conflicts using IntelliJ’s **Merge Conflicts** tool. After resolving the conflicts, to continue the cherry-pick, select **Continue Cherry-pick** from the notification or through the **Git** menu.
 
-### Push the Changes to GitHub
+**4. Push the Changes to GitHub**
 
 Once the cherry-pick operation is complete and any conflicts have been resolved, you can push the changes to GitHub. Use **Git -> Push** to push the changes in the hotfix branch to the remote repository.
 
