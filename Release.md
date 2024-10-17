@@ -144,6 +144,8 @@ Next, switch to your **hotfix branch** that you created from master a few steps 
 
 With the hotfix branch checked out, return to the **Git Log** window, right-click on the desired commit and choose **Cherry-pick** from the context menu. If you need to cherry-pick multiple commits, you can select them by holding down `Ctrl` (Windows/Linux) or `Cmd` (Mac) while clicking, then right-click and choose **Cherry-pick**.
 
+_Note that Cherry Picking on pull request log entries on your branch using Intellij won't work (a Git error occurs). You can ignore pull requests unless subsequent commits build on code brought in by the pull requests. If that is the case - you will have to find another way to do the hotfix._
+
 **3. Resolve Conflicts (if any)**
 
 If there are any conflicts during the cherry-pick process, IntelliJ will notify you. You can resolve these conflicts using IntelliJ’s **Merge Conflicts** tool. After resolving the conflicts, to continue the cherry-pick, select **Continue Cherry-pick** from the notification or through the **Git** menu.
