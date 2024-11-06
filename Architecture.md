@@ -8,7 +8,7 @@
 
 # Spring with Intellij
 
-A great way of starting Spring Boot applications is by using [Spring Initializr](https://start.spring.io/). 
+A great way of creating new Spring Boot applications is by using [Spring Initializr](https://start.spring.io/). 
 Running that from the website asks a bunch of questions of what kind of app you are creating and then generates a minimal set of application source code, zipped up, configured with all dependencies and some simple sample code.
 
 Unfortunately when you add that generated code to Intellij, it still takes a bit of configuration before Intellij configures itself to compile and run the code.
