@@ -60,10 +60,10 @@ The sprint work of team members (on the staging branch) can continue, while anot
 
 ## Prepare the hotfix branch
 
-A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. But changes in staging are yet unstable. You may then branch off a hotfix branch and start fixing the problem:
+A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. But changes in staging are yet unstable. You may then branch off master applying the naming convention `hotfix-tcversion#-githubissue#-descriptivename` and start fixing the problem:
 
 ```
-# git checkout -b hotfix-2.1.1 master
+# git checkout -b hotfix-2.1.1-1642-scrollbar-issue master
 ```
 or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
 
@@ -71,7 +71,7 @@ Then, fix the bug and commit the fix in one or more separate commits and push yo
 
 ```
 # git commit -m "Fixed severe production problem"
-# git push origin hotfix-2.1.1
+# git push origin hotfix-2.1.1-1642-scrollbar-issue
 ```
 
 or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
