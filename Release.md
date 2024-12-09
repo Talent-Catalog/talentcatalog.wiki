@@ -60,7 +60,7 @@ The sprint work of team members (on the staging branch) can continue, while anot
 
 ## Prepare the hotfix branch
 
-A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. You may then branch off an updated version of master, using the naming convention `hotfix-tcversion#-githubissue#-descriptive-name`. Remember to periodically merge the updated version of master into your working branch, in case other hot fixes have been added. As always it's better to resolve merge conflicts on an ongoing basis rather than altogether at the end. This is particularly true in the case of hot fixes since only maintainers have the ability to push to master — a colleague may be completing your work in this instance.
+A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. You may then branch off an updated version of master, using the naming convention `hotfix-tcversion#-githubissue#-descriptive-name`. Remember to periodically merge the updated version of master into your working branch, in case other hot fixes have been added since your work began. As always it's better to resolve merge conflicts on an ongoing basis rather than altogether at the end. This is particularly true in the case of hot fixes since only maintainers have the ability to push to master — a colleague may be completing your work in this instance.
 
 ```
 # git checkout -b hotfix-tcversion#-githubissue#-descriptive-name master
