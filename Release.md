@@ -60,10 +60,12 @@ The sprint work of team members (on the staging branch) can continue, while anot
 
 ## Prepare the hotfix branch
 
-A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. You may then branch off an updated version of master, using the naming convention `hotfix-tcversion#-githubissue#-descriptive-name`. Remember to periodically merge the updated version of master into your working branch, in case other hot fixes have been added since your work began. As always it's better to resolve merge conflicts on an ongoing basis rather than altogether at the end. This is particularly true in the case of hot fixes since only maintainers have the ability to push to master — a colleague may be completing your work in this instance.
+A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug related to a search filter, described in GitHub issue #1209. You may then branch off an updated version of master, applying the naming convention `hotfix-<tcversion#>-<githubissue#>-<descriptive-name>` — in this case, `hotfix-2.1.0-1209-occupation-search-filter-bug`.
+
+Remember to periodically merge the updated version of master into your working branch, in case other hot fixes have been added since your work began. As always it's better to resolve merge conflicts on an ongoing basis rather than altogether at the end. This is particularly true in the case of hot fixes since only maintainers have the ability to push to master and so a colleague may be completing your work in this instance.
 
 ```
-# git checkout -b hotfix-tcversion#-githubissue#-descriptive-name master
+# git checkout -b hotfix-2.1.0-1209-occupation-search-filter-bug master
 ```
 Or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
 
@@ -71,7 +73,7 @@ Then, fix the bug and commit the fix in one or more separate commits and push yo
 
 ```
 # git commit -m "Fixed severe production problem"
-# git push origin hotfix-tcversion#-githubissue#-descriptive-name
+# git push origin hotfix-2.1.0-1209-occupation-search-filter-bug
 ```
 
 Or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
@@ -85,7 +87,7 @@ First, update master and tag the release, resolving any conflicts before pushing
 
 ```
 # git checkout master
-# git merge --no-ff hotfix-tcversion#-githubissue#-descriptive-name
+# git merge --no-ff hotfix-2.1.0-1209-occupation-search-filter-bug
 ```
 
 Resolve any conflicts from the command line or IntelliJ UI.
@@ -126,10 +128,10 @@ This process is typically used when a feature or fix committed to staging is dee
 
 To begin, create a **hotfix branch** from the `master` branch, just as you would with any hotfix. This branch will be used to isolate the urgent changes and push them to production. 
 
-For example, if version `2.2.2` is currently running in production but you need to release a feature or fix from staging, you would create a new hotfix branch as follows:
+Taking our earlier example, but in this case the bug fix had already gone into staging, you would create a new hotfix branch as follows:
 
 ```bash
-# git checkout -b hotfix-2.2.2-githubissue#-descriptive-name master
+# git checkout -b hotfix-2.1.0-1209-occupation-search-filter-bug
 ```
 Or, in IntelliJ, click on the drop-down of branches, select `master`, then click on "New branch from master."
 
