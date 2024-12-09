@@ -91,7 +91,7 @@ First, update master and tag the release, resolving any conflicts before pushing
 Resolve any conflicts from the command line or IntelliJ UI.
 
 ```
-# git tag -a 2.1.1
+# git tag -a tcversion#
 # git push origin master --tags
 ```
 
@@ -102,9 +102,9 @@ Or in Intellij, switch to master branch, and select Git|Merge from the menu and 
 
 Navigate to the Talent Catalog repository on GitHub and locate the [branches](https://github.com/Talent-Catalog/talentcatalog/branches) section.
 
-Click on the "New pull request" button next to the hotfix-2.1.1 branch.
+Click on the "New pull request" button next to the hotfix branch.
 
-On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1-1642-scrollbar-issue branch.
+On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix branch.
 
 Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the production issue and the changes you've made in the hotfix to resolve it. Then, click on the "Create pull request" button.
 
@@ -113,7 +113,7 @@ Review the changes that will be included in the pull request. Provide a descript
 
 The pull request will be generated for team review. Once it's approved, proceed to merge the pull request into the staging branch in the usual way. 
 
-After merging, you can safely delete the otfix-2.1.1-1642-scrollbar-issue branch to complete the workflow.
+After merging, you can safely delete the otfix branch to complete the workflow.
 
 
 # Cherry-picking Hot-fixes
@@ -129,7 +129,7 @@ To begin, create a **hotfix branch** from the `master` branch, just as you would
 For example, if version `2.2.2` is currently running in production but you need to release a feature or fix from staging, you would create a new hotfix branch as follows:
 
 ```bash
-# git checkout -b hotfix-2.2.2-<descriptive-name-of-changes> master
+# git checkout -b hotfix-2.2.2-githubissue#-descriptive-name master
 ```
 Or, in IntelliJ, click on the drop-down of branches, select `master`, then click on "New branch from master."
 
