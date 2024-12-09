@@ -60,32 +60,37 @@ The sprint work of team members (on the staging branch) can continue, while anot
 
 ## Prepare the hotfix branch
 
-A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. But changes in staging are yet unstable. You may then branch off master applying the naming convention `hotfix-tcversion#-githubissue#-descriptivename` and start fixing the problem:
+A hotfix branch is created from master. For example, say version 2.1.0 is currently running in production but causing trouble due to a severe bug. You may then branch off an updated version of master, using the naming convention `hotfix-tcversion#-githubissue#-descriptive-name`. Remember to periodically merge the updated version of master into your working branch, in case other hot fixes have been added. As always it's better to resolve merge conflicts on an ongoing basis rather than altogether at the end. This is particularly true in the case of hot fixes since only maintainers have the ability to push to master — a colleague may be completing your work in this instance.
 
 ```
-# git checkout -b hotfix-2.1.1-1642-scrollbar-issue master
+# git checkout -b hotfix-tcversion#-githubissue#-descriptive-name master
 ```
-or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
+Or in Intellij, click on drop down of branches, click on master, then click on "New branch from master"
 
 Then, fix the bug and commit the fix in one or more separate commits and push your changes up to GitHub.
 
 ```
 # git commit -m "Fixed severe production problem"
-# git push origin hotfix-2.1.1-1642-scrollbar-issue
+# git push origin hotfix-tcversion#-githubissue#-descriptive-name
 ```
 
-or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
+Or in Local Changes, click on Commit icon, select any extra options (such as Optimize imports, Analyze code, Check Todos, Update copyright etc), and click on Commit and push.
 
 
 ## Merge the hotfix branch into master
 
 When the fix is ready and tested, the hotfix branch needs to be merged back into master, but also needs to be merged back into staging, in order to safeguard that the fix is included in the next release as well.
 
-First, update master and tag the release:
+First, update master and tag the release, resolving any conflicts before pushing:
 
 ```
 # git checkout master
-# git merge --no-ff hotfix-2.1.1
+# git merge --no-ff hotfix-tcversion#-githubissue#-descriptive-name
+```
+
+Resolve any conflicts from the command line or IntelliJ UI.
+
+```
 # git tag -a 2.1.1
 # git push origin master --tags
 ```
@@ -99,7 +104,7 @@ Navigate to the Talent Catalog repository on GitHub and locate the [branches](ht
 
 Click on the "New pull request" button next to the hotfix-2.1.1 branch.
 
-On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1 branch.
+On the comparison page, ensure that the base repository branch is set to the staging branch, and that the head repository branch is set to the hotfix-2.1.1-1642-scrollbar-issue branch.
 
 Review the changes that will be included in the pull request. Provide a descriptive title and description for the pull request that explains the production issue and the changes you've made in the hotfix to resolve it. Then, click on the "Create pull request" button.
 
@@ -108,7 +113,7 @@ Review the changes that will be included in the pull request. Provide a descript
 
 The pull request will be generated for team review. Once it's approved, proceed to merge the pull request into the staging branch in the usual way. 
 
-After merging, you can safely delete the hotfix-2.1.1 branch to complete the workflow.
+After merging, you can safely delete the otfix-2.1.1-1642-scrollbar-issue branch to complete the workflow.
 
 
 # Cherry-picking Hot-fixes
