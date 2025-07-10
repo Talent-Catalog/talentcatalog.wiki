@@ -171,4 +171,49 @@ Once the cherry-picked changes have been tested and validated in the **hotfix br
 In IntelliJ, switch to the `master` branch, use the **Merge** option from the Git menu to merge the hotfix branch, and then **Push** the changes to the remote repository.
 
 
+# Applying Hot-fixes as Patches
+
+In some situations, cherry-picking commits from a feature branch into a hotfix branch may not be practical or safe—-especially when the feature branch contains multiple merge commits or entangled changes that are difficult to isolate. In these cases, you can use a **patch-based approach** to apply the desired code changes cleanly onto a hotfix branch taken from master.
+
+This method exports the final file-level code differences as a patch file, which can then be applied to a clean hotfix branch, bypassing the complexity of commit history and merges.
+
+## Prepare the Hotfix Branch
+
+Begin by creating a hotfix branch from master, as with any hotfix:
+
+```bash
+git checkout -b hotfix-2.1.0-1209-occupation-search-filter-bug master
+```
+
+Or, in IntelliJ, click on the branch dropdown, select `master`, then click **New branch from master**.
+
+## Generate the Patch
+
+In IntelliJ:
+
+1. Checkout the feature branch (e.g. `2171-candidates-not-reassigned`).
+2. In the **Git Log** window, select all relevant commits in the history (Ctrl/Cmd + Click).
+3. Right-click and choose **Create Patch...**, then save the `.patch` file.
+
+> ⚠️ When selecting commits in IntelliJ, avoid selecting merge commits--IntelliJ may not handle them correctly when generating the patch.
+
+## Apply the Patch to the Hotfix Branch
+
+With your hotfix branch checked out, apply the patch:
+
+In IntelliJ:
+
+1. Go to **Git > Patch > Apply Patch…**
+2. Select the `.patch` file you saved earlier.
+3. IntelliJ will preview the changes. If they look correct, click **Apply**.
+
+If no errors occur, the changes were applied cleanly.
+
+## Commit and Push the Patch
+
+Once the patch is applied, in IntelliJ, go to the **Commit** window, write your message, and click **Commit and Push**.
+
+## Merge the Hotfix Branch
+
+After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases—-just as with any other hotfix process.
 
