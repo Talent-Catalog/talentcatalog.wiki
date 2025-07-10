@@ -175,7 +175,7 @@ In IntelliJ, switch to the `master` branch, use the **Merge** option from the Gi
 
 In some situations, cherry-picking commits from a feature branch into a hotfix branch may not be practical or safe -- especially when the feature branch contains multiple merge commits or entangled changes that are difficult to isolate. In these cases, you can use a **patch-based approach** to apply the desired code changes cleanly onto a hotfix branch taken from master.
 
-This method exports the final file-level code differences as a patch file, which can then be applied to a clean hotfix branch, bypassing the complexity of commit history and merges.
+This method exports the final file-level code differences as a patch file, which can then be previewed and applied to a clean hotfix branch.
 
 ## Prepare the Hotfix Branch
 
@@ -195,7 +195,7 @@ In IntelliJ:
 2. In the **Git Log** window, select all relevant commits in the history (Ctrl/Cmd + Click).
 3. Right-click and choose **Create Patch...**, then save the `.patch` file.
 
-> ⚠️ When selecting commits in IntelliJ, avoid selecting merge commits -- IntelliJ may not handle them correctly when generating the patch.
+> ⚠️ When selecting commits in IntelliJ, avoid selecting merge commits.
 
 ## Apply the Patch to the Hotfix Branch
 
