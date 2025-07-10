@@ -195,7 +195,7 @@ In IntelliJ:
 2. In the **Git Log** window, select all relevant commits in the history (Ctrl/Cmd + Click).
 3. Right-click and choose **Create Patch...**, then save the `.patch` file.
 
-> ⚠️ When selecting commits in IntelliJ, avoid selecting merge commits--IntelliJ may not handle them correctly when generating the patch.
+> ⚠️ When selecting commits in IntelliJ, avoid selecting merge commits -- IntelliJ may not handle them correctly when generating the patch.
 
 ## Apply the Patch to the Hotfix Branch
 
@@ -215,5 +215,5 @@ Once the patch is applied, in IntelliJ, go to the **Commit** window, write your 
 
 ## Merge the Hotfix Branch
 
-After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases—just as with any other hotfix process.
+After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases —- just as with any other hotfix process.
 
