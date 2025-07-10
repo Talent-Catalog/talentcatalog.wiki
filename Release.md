@@ -173,7 +173,7 @@ In IntelliJ, switch to the `master` branch, use the **Merge** option from the Gi
 
 # Applying Hot-fixes as Patches
 
-In some situations, cherry-picking commits from a feature branch into a hotfix branch may not be practical or safe—-especially when the feature branch contains multiple merge commits or entangled changes that are difficult to isolate. In these cases, you can use a **patch-based approach** to apply the desired code changes cleanly onto a hotfix branch taken from master.
+In some situations, cherry-picking commits from a feature branch into a hotfix branch may not be practical or safe-especially when the feature branch contains multiple merge commits or entangled changes that are difficult to isolate. In these cases, you can use a **patch-based approach** to apply the desired code changes cleanly onto a hotfix branch taken from master.
 
 This method exports the final file-level code differences as a patch file, which can then be applied to a clean hotfix branch, bypassing the complexity of commit history and merges.
 
@@ -215,5 +215,5 @@ Once the patch is applied, in IntelliJ, go to the **Commit** window, write your 
 
 ## Merge the Hotfix Branch
 
-After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases—-just as with any other hotfix process.
+After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases—just as with any other hotfix process.
 
