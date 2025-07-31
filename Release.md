@@ -137,7 +137,7 @@ Taking our earlier example, but in this case the bug fix had already gone into s
 ```
 Or, in IntelliJ, click on the drop-down of branches, select `master`, then click on "New branch from master."
 
-## Cherry-pick Changes from Staging
+## Cherry-pick Changes from your Feature Branch
 
 Below is the process for cherry-picking changes using IntelliJ.
 
