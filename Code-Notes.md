@@ -1,5 +1,5 @@
 # Documentation
-The documentation standard we have decided to follow is JSDoc for Angular and Javadoc for Java code. 
+To improve code readability and maintainability we aspire to document the code with clear explanations of components, classes, functions and variables. The documentation standard we have decided to follow is JSDoc for Angular and Javadoc for Java code. 
 
 ## Angular / JSDoc
 For JSDoc we follow the [JSDoc style](https://jsdoc.app/about-getting-started) using annotations like @description for useful descriptions of components and @example to provide code examples.
