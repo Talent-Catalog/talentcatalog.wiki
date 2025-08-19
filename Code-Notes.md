@@ -1,3 +1,12 @@
+# Documentation
+The documentation standard we have decided to follow is JSDoc for Angular and Javadoc for Java code. 
+
+## Angular / JSDoc
+For JSDoc we follow the [JSDoc style](https://jsdoc.app/about-getting-started) using annotations like @description for useful descriptions of components and @example to provide code examples.
+
+## Java / Javadoc
+For Javadoc we follow the [Javadoc style](https://www.baeldung.com/javadoc) using @code for code examples, @link for useful links and html for easy to read formatting.
+
 # Translation
 The TC Candidate Portal is available in a number of different languages. 
 
