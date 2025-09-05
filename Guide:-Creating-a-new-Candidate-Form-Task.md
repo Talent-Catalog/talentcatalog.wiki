@@ -1,7 +1,3 @@
-# Overview
-
-See the doc of candidate-form.ts in the Angular code.
-
 # Server 
 1. Create a Candidate Form entity, for example called MyFirstForm - Flyway
 1. Create a FormTask called MyFirstFormTask associated with the above form - Flyway
@@ -12,6 +8,12 @@ See the doc of candidate-form.ts in the Angular code.
 1. Create a MyFirstFormComponent which implements ICandidateFormComponent<MyFirstFormData>. MyFirstFormData encapsulates the data in the MyFirstForm entity. Effectively it is the DTO of the entity.
 1. Add a getMyFirstForm and a createOrUpdateMyFirstForm call to CandidateFormService. They connect to the server MyFirstForm API
 1. Add an entry to componentMap of CandidateFormService, mapping the name 'MyFirstForm' to MyFirstFormComponent
+
+# More Detail
+
+# Overview
+
+See the doc of candidate-form.ts in the Angular code.
 
 # Use
 
