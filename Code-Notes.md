@@ -6,6 +6,8 @@ For JSDoc we follow the [JSDoc style](https://jsdoc.app/about-getting-started) u
 
 ## Java / Javadoc
 For Javadoc we follow the [Javadoc style](https://www.baeldung.com/javadoc) using @code for code examples, @link for useful links and html for easy to read formatting.
+# Guides
+* [[Guide: Creating a new Candidate Form Task]]
 
 # Translation
 The TC Candidate Portal is available in a number of different languages. 
