@@ -1,7 +1,7 @@
 # Server 
 1. Create a Candidate Form entity, for example called MyFirstForm - Flyway
 1. Create a FormTask called MyFirstFormTask associated with the above form - Flyway
-1. Create a MyFirstForm entity - MyFirstForm.java which extends CandidateFormInstance and is associated with table candidate_form_instance.
+1. Create a MyFirstForm entity - MyFirstForm.java which extends CandidateFormInstance and is associated with table candidate_form_instance. This defines the data in the form and how it is stored.
 1. Create a MyFirstForm API, service and repository
 
 # Angular
