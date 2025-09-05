@@ -11,8 +11,6 @@
 
 # More Detail
 
-# Overview
-
 See the doc of candidate-form.ts in the Angular code.
 
 # Use
