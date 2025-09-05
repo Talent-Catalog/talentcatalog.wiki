@@ -15,4 +15,4 @@ Now you can assign MyFirstFormTask to any candidate. Once assigned, the candidat
 
 # Future
 
-Using Spring Data Rest it should be possible to avoid the need for creating the MyFirstForm API and service on the server
+Using Spring Data Rest it should be possible to avoid the need for creating the MyFirstForm API and service on the server in step 4 above.
