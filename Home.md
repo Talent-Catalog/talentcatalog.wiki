@@ -1,5 +1,6 @@
 # Talent Catalog Software Overview
 * [[Architecture]]
+* [[Code Notes]]
 * [[Contributing]]
 * [[Deployment]]
 * [[Design System]]
