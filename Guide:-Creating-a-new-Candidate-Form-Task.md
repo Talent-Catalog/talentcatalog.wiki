@@ -2,7 +2,7 @@
 1. Create a Candidate Form entity, for example called MySecondForm - Flyway
 1. Create a FormTask called MySecondFormTask associated with the above form - Flyway
 1. Create a MySecondForm entity - MySecondForm.java which extends CandidateFormInstance and is associated with table candidate_form_instance. This defines the data in the form and how it is stored.
-1. Create a MySecondForm repository and annotate it as a @RepositoryRestResource (this will create the controller API and no need for a service)
+1. Create a MySecondForm repository and annotate it as a @RepositoryRestResource (this will support a standard Spring Data Rest API - no need for a controller or a service)
 
 # Angular
 1. Create a MySecondFormData which encapsulates the data in the MySecondForm entity. Effectively it is the DTO of the entity.
