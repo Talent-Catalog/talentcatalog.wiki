@@ -21,6 +21,11 @@ Now you can assign MySecondFormTask to any candidate. Once assigned, the candida
 
 
 # Old
+
+This describes the earlier "MyFirstForm" code which did not make use of Spring Data Rest. The MyFirstForm implementation is still there for comparison - but there is no longer any need for that approach. The Spring Data Rest / MySecondForm approach is simpler.
+
+Eventually we should remove the MyFirstForm implementation.
+
 ## Server 
 1. Create a Candidate Form entity, for example called MyFirstForm - Flyway
 1. Create a FormTask called MyFirstFormTask associated with the above form - Flyway
