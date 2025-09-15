@@ -7,6 +7,6 @@ You can add a new property name and value to any candidate just by adding a new 
 # Defined Properties
 There is also a (new) table called candidate_property_definition. This table provides additional information about a candidate property with a particular name. It allows better control of property naming. For backward compatibility, not every property with a given name in the candidate_property table has to have a definition for that name in the candidate-property_definition table. However, it is desirable.
 
-All Candidate Form's should use defined properties rather than undefined properties (along with candidate fields) when capturing data into a Candidate Form entity.
+All Candidate Forms (see [[Guide: Creating a new Candidate Form Task]]) should use defined properties rather than undefined properties (along with candidate fields) when capturing data into a Candidate Form entity.
 
 Defined properties are automatically loaded by the front end (Angular) code and can be selected by users when publishing lists of candidates. This allows candidate property data to be published into Google sheets.
