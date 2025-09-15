@@ -7,14 +7,14 @@ To run all tests go to the root of the Angular code and type
   ng test
 ```
 
+See more on : 
+[Unit Test Guide for Talent Catalog Admin Portal](https://docs.google.com/document/d/1G0jvkf6vhl8FY9UPv1qIlZ7Kz_COBYpe/edit?usp=sharing&ouid=103371042357070995237&rtpof=true&sd=true)
+
 See https://v17.angular.io/guide/testing
 
 It uses Jasmine: https://jasmine.github.io/.
 
 For doc on methods see https://jasmine.github.io/api/5.2/jasmine
-
-See more on : 
-[Unit Test Guide for Talent Catalog Admin Portal](https://docs.google.com/document/d/1G0jvkf6vhl8FY9UPv1qIlZ7Kz_COBYpe/edit?usp=sharing&ouid=103371042357070995237&rtpof=true&sd=true)
 ## Disabling tests
 
 ### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
