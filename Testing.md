@@ -1,6 +1,12 @@
 # Unit Testing
 Terminology: stubs, spies, mocks etc - see https://martinfowler.com/bliki/TestDouble.html
 ## Angular Unit Testing
+
+To run all tests go to the root of the Angular code and type
+```
+  ng test
+```
+
 See https://v17.angular.io/guide/testing
 
 It uses Jasmine: https://jasmine.github.io/.
