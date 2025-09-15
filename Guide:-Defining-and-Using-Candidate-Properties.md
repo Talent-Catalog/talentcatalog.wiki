@@ -12,7 +12,7 @@ All Candidate Forms (see [[Guide: Creating a new Candidate Form Task]]) should u
 Defined properties are automatically loaded by the front end (Angular) code and can be selected by users when publishing lists of candidates. This allows candidate property data to be published into Google sheets.
 
 # Creating a New Defined Property
-You just need to add a new row to the candidate_property_definition table. 
+You just need to add a new row to the candidate_property_definition table. At the moment, using Flyway is probably the best way to do that.
 
 - name is required and must be unique.
 - label is used as the column header for property values in the Google Sheet published from a Talent Catalog list of candidates. It is optional. If label is not defined, the name is used as the label.
