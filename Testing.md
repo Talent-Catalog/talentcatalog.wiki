@@ -65,6 +65,22 @@ https://v17.angular.io/guide/testing-components-scenarios
 For most of our components (which use services) look at https://v17.angular.io/guide/testing-components-scenarios#component-with-a-dependency
 
 ## HTTP Testing
+
+### Overview
+HttpTestingModule needs to be imported into your test if you are testing something that uses HttpClient. Otherwise you get an error like "NullInjectorError: No provider for HttpClient!" (see above).
+
+You also need to inject an HttpTestingController - typically named something like "httpMock". 
+
+Then HTTPClient calls like GET, POST etc will get intercepted by httpMock - and you can check what gets actually sent with code like:
+```
+    const req = httpMock.expectOne(`${apiUrl}?page=0&size=20`);
+    expect(req.request.method).toBe('GET');
+```
+and you can simulate the data coming back in response to the request with code like
+```
+    req.flush(mockDefinitions);
+```
+
 See https://v17.angular.io/guide/http-test-requests
 
 ### Testing Services
