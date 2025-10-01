@@ -4,7 +4,7 @@
 1. Create a FormTask called MyFirstFormTask associated with the above form - Flyway
 1. Create a MyFirstForm entity - MyFirstForm.java which extends CandidateFormInstance and is associated with table candidate_form_instance. This defines the data in the form and how it is stored.
 1. Create a MyFirstFormData - this is the DTO for the data
-1. Create a MyFirstForm API, service and repository. Creating the service is optional - given the very limited use of a form, operating directly on the repository is probably OK.
+1. Create a MyFirstForm API, service and repository. Creating the service is optional - given the very specific use of Candidate Forms it is probably OK to access the repository directly.
 
 ## Angular
 1. Create a MyFirstFormComponent which implements ICandidateFormComponent<MyFirstFormData>. 
