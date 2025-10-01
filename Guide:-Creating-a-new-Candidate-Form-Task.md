@@ -24,7 +24,7 @@ Now you can assign MyFirstFormTask to any candidate. Once assigned, the candidat
 
 # An alternative but failed approach
 
-This describes later "MySecondForm" code which made use of Spring Data Rest. The problem with it relates to JPA Entities which the Spring Data Rest exposes directly on the API. This causes errors for more complex entities with lazily loaded properties (eg the Country entity of a Candidate). There are ways around this - using DTOs where needed instead of exposing entities - but that makes it more complicated which defeats the purpose of this approach, which was supposed to be simpler.
+This describes later "MySecondForm" code which made use of Spring Data Rest. The problem with it relates to JPA Entities which Spring Data Rest exposes directly on the API. This causes errors for more complex entities with lazily loaded properties (eg the Country entity of a Candidate). There are ways around this - using DTOs where needed instead of exposing entities - but that makes it more complicated which defeats the purpose of this approach, which was supposed to be simpler.
 
 Eventually we should remove the MySecondForm implementation. Spring Data Rest is great for simpler uses - but not for Candidate Forms.
 
