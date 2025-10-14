@@ -89,26 +89,68 @@ src/
         ├── shared.module.ts
 ```
 * ### Button `tc-button`
-The button component has two configurations which are size and type.
+The button component provides a consistent, accessible, and flexible design system button that supports multiple sizes, types, and colors. It wraps a native <button> element and allows you to include text, icons, or both through content projection.
 
 The selector is 
 ```html
 <tc-button> Button </tc-button>
 ```
- and the default state is like this:
-<img width="89" alt="Screenshot 2025-06-19 at 3 09 31 PM" src="https://github.com/user-attachments/assets/45c327f2-5c5c-4222-a16d-9d5785a34bf0" />
 
-To change the style you can specify the size and the type like this:
-```html
-<tc-button size="sm" type="outline">Button</tc-button>
-```
+Component Input
+| Property | Type | Default | Description |
+|-----------|------|----------|--------------|
+| `size` | `'xs'` &#124; `'sm'` &#124; `'default'` &#124; `'lg'` &#124; `'xl'` | `'default'` | Controls height and padding. |
+| `type` | `'solid'` &#124; `'outline'` &#124; `'plain'` | `'solid'` | Defines the button style variant. |
+| `color` | `'primary'` &#124; `'secondary'` &#124; `'success'` &#124; `'warning'` &#124; `'error'` &#124; `'info'` &#124; `'gray'` | `'primary'` | Defines the button color scheme. |
+| `disabled` | `boolean` | `false` | Disables the button and applies muted styling. |
 
-These are the available types and sizes configurations:
+Component Output
+| Output | Type | Description |
+|---------|------|-------------|
+| `(onClick)` | `EventEmitter<void>` | Emits when the button is clicked. Use this instead of `(click)` to avoid IDE validation errors. |
 
-| Property  | Options                                                                                      |
-|-----------|-----------------------------------------------------------------------------------------------|
-| `size`    | `'xs'`, `'sm'`, `'default'`, `'lg'`, `'xl'`                                                   |
-| `type` | `'primary'` (default), `'secondary'`, `'outline'`, `'plain'`                   |
 
-The following image shows the different variants of the button:
-<img width="861" alt="Screenshot 2025-06-19 at 2 47 06 PM" src="https://github.com/user-attachments/assets/1d151d4d-bcc6-41ca-bf3f-60cd33fd5591" />
+<img width="677" height="187" alt="Screenshot 2025-10-03 at 2 01 29 PM" src="https://github.com/user-attachments/assets/468bf8d0-c2e6-4071-b727-309fba6b0931" />
+
+## Button Usage Guideline:
+### General points:
+* Visual weight = Action importance: The most important action in a context should be the most visually prominent
+* One primary action per context: Avoid competing primary buttons in the same area
+* Progressive disclosure: Less common actions can use more subtle styling
+* Destructive actions need clear signaling, But not so aggressive that users are afraid to act
+
+### 1. Card Header
+
+* One primary solid button only — the main action (e.g., Create/Update Salesforce).
+* All other buttons should use the outline style.
+
+### 2. Card Body
+
+* Main actions (e.g., File, Save) → solid primary.
+* Secondary or inline actions (e.g., Edit, Select) → outline.
+* Icon-only buttons → plain.
+
+<img alt="image" src="https://github.com/user-attachments/assets/fe7e5bc7-a6f2-48a7-96f0-c244fc31a2c8" />
+
+### 3. Button Groups
+
+* Use outline buttons for most group actions so they don’t distract.
+* One main action (e.g., Publish, Import) can be solid.
+* Supporting actions (e.g., Remove, Resolve, Status change) remain outline.
+
+<img alt="image" src="https://github.com/user-attachments/assets/60a08cdf-cca0-40ca-82ad-4591d65a8c56" />
+
+### 4. Quick Reference
+
+| Action Type | Recommended Color | Example |
+|--------------|------------------|----------|
+| Create/Add | primary | + Add, Create |
+| Edit/Update | secondary / gray | Edit, Update |
+| Delete (initial) | gray | Delete, Remove |
+| Delete (confirm) | error | Yes, Delete |
+| Publish | success | Publish |
+| Export/Download | secondary | Export, Import |
+| View/Open | gray / info | View, Open |
+| External Link | info | Open in Salesforce |
+| Cancel/Close | gray | Cancel, Back |
+
