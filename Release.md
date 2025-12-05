@@ -26,7 +26,7 @@
 
 **Merge Staging Branch into Master**
 
-* Execute the merge from the staging branch to the master branch.
+* Execute the merge from the staging branches to the master branches for each service repository that is being released.
 
 **Confirm AWS Task Definition**
 
