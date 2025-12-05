@@ -34,9 +34,8 @@
 
 **Restart AWS Production Service**
 
-* Notify users that the service will be restarted.
 * Perform the necessary steps to restart the production deployment.
-* Notify users that the service has been restarted.
+* Notify users that the service has been (successfully) restarted.
 
 ## Post-Release
 
