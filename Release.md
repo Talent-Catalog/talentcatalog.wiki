@@ -41,13 +41,7 @@
 
 **Confirm External System Connections**
 
-Verify the Talent Catalog service is connected to Salesforce and Elasticsearch.
-
-**Re-index Production Elastic Search Cluster**
-
-* If necessary, execute the re-indexing process on the production elastic search cluster using the esload?reset system API
-* Post an update on Slack informing users that the re-indexing process is currently underway.
-* Post an update on Slack when the re-indexing is complete.
+Verify the Talent Catalog service is connected to Salesforce.
 
 Note: Ensure that all team members involved in the release are notified in advance of their respective tasks and are available during their designated time slots.
 
