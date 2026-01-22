@@ -3,6 +3,12 @@
 ## JPA Criteria for fetching entities
 ## Elastic search for text searching
 
+OLD SEARCH
+
+***
+
+NEW SEARCH
+
 ## Replace criteria search with SQL search retrieving ids, then fetching entities by ids.
 This allowed the same SQL used to generate stats to be reused for searches.
 
@@ -10,6 +16,12 @@ This allowed the same SQL used to generate stats to be reused for searches.
 
 ## Introduce DTOType to only load entity data needed
 Avoided unnecessary joins. Also reduced amount of data transferred - although that has a minor impact on performace.
+
+OLD FETCHING
+
+***
+
+NEW FETCHING
 
 ## Extract DTOs instead of entities
 Entities are best for read write but are unnecessary and inefficient for DTOs
