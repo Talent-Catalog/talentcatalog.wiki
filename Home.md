@@ -5,6 +5,7 @@
 * [[Deployment]]
 * [[Design System]]
 * [[Functional Overview of Talent Catalog software]]
+* [[History]]
 * [[Monitoring]]
 * [[Release]]
 * [[Testing]]
