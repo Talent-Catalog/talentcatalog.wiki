@@ -6,7 +6,7 @@ However, TBB wants two separate databases: one for TBB services (the existing Ta
 
 This is important to TBB so OPC have agreed to support it. The following diagrams are a simplified overview of this architecture.
 
-## Current
+## Original
 ```mermaid
 flowchart TB
   subgraph AWS["AWS Cloud (Account: TBB)"]
