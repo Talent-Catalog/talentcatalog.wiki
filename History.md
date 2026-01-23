@@ -1,4 +1,4 @@
-# History of searching and fetching candidates
+# Searching and fetching candidates
 
 ## JPA Criteria for fetching entities
 ## Elastic search for text searching
