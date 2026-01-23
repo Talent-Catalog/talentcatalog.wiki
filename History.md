@@ -29,10 +29,10 @@ flowchart TB
     TC["Talent Catalog Server<br/>(Spring Boot)"]
     SE["Skills Extraction<br/>Service"]
 
-    EA_TBB["External API<br/>(driven by TC in TBB)"]
-    EA_OPC["Future External API<br/>(driven by TCPlus)"]
+    EA_TBB["External API<br/>(driven by TBB Database)"]
+    EA_OPC["Future External API<br/>(driven by OPC Database)"]
 
-    DB2["TCPlus database<br/>(Postgres)"]
+    DB2["OPC database<br/>(Postgres)"]
 
     TC -->|REST / HTTP| SE
     TC -->|JDBC / SSL| DB2
@@ -42,7 +42,7 @@ flowchart TB
 
   %% AWS Account: TBB
   subgraph TBB["AWS Cloud – Account: TBB"]
-    DB1["TC database<br/>(Postgres)"]
+    DB1["TBB database<br/>(Postgres)"]
   end
 
   %% Cross-account connections
