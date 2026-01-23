@@ -1,3 +1,51 @@
+# OPC TBB Architecture
+## Current
+```mermaid
+flowchart TB
+  subgraph AWS["AWS Cloud (Account: TBB)"]
+    TC["Talent Catalog Server<br/>(Spring Boot)"]
+    DB["TC database<br/>(Postgres)"]
+    SE["Skills Extraction<br/>Service"]
+    EA["External API<br/>Service"]
+
+    TC -->|JDBC / SSL| DB
+    TC -->|REST / HTTP| SE
+    DB -->|Data feed| EA
+  end
+```
+
+## Alternate
+```mermaid
+flowchart TB
+  %% AWS Account: OPC
+  subgraph OPC["AWS Cloud – Account: OPC"]
+    TC["Talent Catalog Server<br/>(Spring Boot)"]
+    SE["Skills Extraction<br/>Service"]
+
+    EA_TBB["External API<br/>(driven by TC in TBB)"]
+    EA_OPC["Future External API<br/>(driven by TCPlus)"]
+
+    DB2["TCPlus database<br/>(Postgres)"]
+
+    TC -->|REST / HTTP| SE
+    TC -->|JDBC / SSL| DB2
+
+    DB2 -->|Data feed| EA_OPC
+  end
+
+  %% AWS Account: TBB
+  subgraph TBB["AWS Cloud – Account: TBB"]
+    DB1["TC database<br/>(Postgres)"]
+  end
+
+  %% Cross-account connections
+  TC -->|JDBC / SSL Cross-account| DB1
+  DB1 -->|Data feed| EA_TBB
+```
+
+***
+***
+
 # Searching and fetching candidates
 
 ## JPA Criteria for fetching entities
