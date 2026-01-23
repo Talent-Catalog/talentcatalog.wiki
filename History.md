@@ -1,8 +1,8 @@
 # OPC TBB Architecture
 
-TBB wants to keep candidates currently on the TBB Talent Catalog database separate from candidates who have been referred to register on OPC's extended candidate services. The simplest way to achieve this would to simply flag candidates according to their preferences. Any candidate can opt in to either TBB's labour mobility services or OPC's extended services - or both. That information can be stored in a single database and candidates are only presented with the services that they have opted in for.
+TBB wants to keep candidates currently on the TBB Talent Catalog database separate from candidates who have been referred to register for OPC's extended candidate services. The simplest way to achieve this would be to simply flag candidates according to their preferences. Any candidate can opt in to either TBB's labour mobility services or OPC's extended services - or both. That information can be stored in a single database and candidates are only presented with the services that they have opted in for.
 
-However, TBB two separate databases: one for TBB services (the existing Talent Catalog) and another for OPC services.
+However, TBB wants two separate databases: one for TBB services (the existing Talent Catalog) and another for OPC services.
 
 This is important to TBB so OPC have agreed to support it. The following diagrams are a simplified overview of this architecture.
 
