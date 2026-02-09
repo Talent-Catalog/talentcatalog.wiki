@@ -154,3 +154,9 @@ Component Output
 | External Link | info | Open in Salesforce |
 | Cancel/Close | gray | Cancel, Back |
 
+
+### 5. Design files
+1- [Team voting sessions](https://www.figma.com/board/jCxIKbIpusUVXbFhzonnJ4/Brand-Vote?node-id=0-1&t=IAeKEJMhUUc8zLzC-1)
+2- [TC Design system](https://www.figma.com/design/4gy5ZtEfhyDrX1Q0TcUntK/TC?node-id=166-1302&t=IAeKEJMhUUc8zLzC-1)
+3- [CASI Design](https://www.figma.com/design/q7uAx1A9Xs1Xu2wDPFsPov/TBB?node-id=261-391&t=ZZZNGL7SpEUO0PVm-1)
+4- [Search screen](https://www.figma.com/design/zlszHjFYpnxNX8FlmvPvvC/Search-screen---Source-View?node-id=190-69&p=f&t=4VqTTIZt4pSsrpnf-0)
