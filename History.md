@@ -30,7 +30,7 @@ flowchart TB
   subgraph OPC["AWS Cloud – Account: OPC"]
     TC["Talent Catalog Server<br/>(Spring Boot)"]
     SE["Skills Extraction<br/>Service"]
-
+    ADB["Anon database<br/>(Aurora)"]
     EA_TBB["External API<br/>(driven by TBB Database)"]
     EA_OPC["Future External API<br/>(driven by OPC Database)"]
 
@@ -39,7 +39,8 @@ flowchart TB
     TC -->|REST / HTTP| SE
     TC -->|JDBC / SSL| DB2
 
-    DB2 -->|Data feed| EA_OPC
+    TC -->|REST / HTTP| EA_OPC
+    EA_OPC -->|JDBC / SSL| ADB
   end
 
   %% AWS Account: TBB
