@@ -18,7 +18,7 @@ flowchart TB
 
     TC -->|JDBC / SSL| DB
     TC -->|REST / HTTP| SE
-    TC -->|Data feed| EA
+    TC -->|REST / HTTP| EA
     EA -->|JDBC / SSL| ADB
   end
 ```
