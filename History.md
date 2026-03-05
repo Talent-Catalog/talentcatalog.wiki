@@ -49,7 +49,6 @@ flowchart TB
 
   %% Cross-account connections
   TC -->|JDBC / SSL Cross-account| DB1
-  DB1 -->|Data feed| EA_TBB
 ```
 
 ***
