@@ -33,7 +33,7 @@ flowchart TB
     ADB["Anon database<br/>(Aurora)"]
     EA_TBB["External API<br/>(driven by TBB Database)"]
 
-    DB2["OPC database<br/>(Postgres)"]
+    DB2["GRN database<br/>(Postgres)"]
 
     TC -->|REST / HTTP| SE
     TC -->|JDBC / SSL| DB2
