@@ -32,15 +32,14 @@ flowchart TB
     SE["Skills Extraction<br/>Service"]
     ADB["Anon database<br/>(Aurora)"]
     EA_TBB["External API<br/>(driven by TBB Database)"]
-    EA_OPC["Future External API<br/>(driven by OPC Database)"]
 
     DB2["OPC database<br/>(Postgres)"]
 
     TC -->|REST / HTTP| SE
     TC -->|JDBC / SSL| DB2
 
-    TC -->|REST / HTTP| EA_OPC
-    EA_OPC -->|JDBC / SSL| ADB
+    TC -->|REST / HTTP| EA_TBB
+    EA_TBB -->|JDBC / SSL| ADB
   end
 
   %% AWS Account: TBB
