@@ -54,7 +54,7 @@ flowchart TB
   end
 
   %% Cross-account connections
-  GRN_TC -->|JDBC / SSL Cross-account| TBB_DB
+  TBB_TC -->|JDBC / SSL Cross-account| TBB_DB
 
 ```
 
