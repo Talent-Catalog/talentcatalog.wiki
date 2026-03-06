@@ -38,14 +38,14 @@ flowchart TB
 
     SE["Skills Extraction<br/>Service"]
 
-    TBB_TC -->|REST / HTTP| SE
     TBB_TC -->|REST / HTTP| TBB_EA
     TBB_EA -->|JDBC / SSL| TBB_ADB
+    TBB_TC -->|REST / HTTP| SE
 
-    GRN_TC -->|JDBC / SSL| GRN_DB
     GRN_TC -->|REST / HTTP| SE
     GRN_TC -->|REST / HTTP| GRN_EA
     GRN_EA -->|JDBC / SSL| GRN_ADB
+    GRN_TC -->|JDBC / SSL| GRN_DB
   end
 
   %% AWS Account: TBB
