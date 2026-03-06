@@ -27,16 +27,16 @@ flowchart TB
 ```mermaid
 flowchart TB
   subgraph AWS["AWS Cloud (Account: OPC)"]
+
+    TBB_EA["TBB External API<br/>Service"]
+    SE["Skills Extraction<br/>Service"]
     TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
     TBB_ADB["TBB Anon database<br/>(Aurora)"]
-    TBB_EA["External API<br/>Service"]
 
     GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot)"]
+    GRN_EA["GRN External API<br/>Service"]
     GRN_DB["GRN TC database<br/>(Postgres)"]
     GRN_ADB["GRN Anon database<br/>(Aurora)"]
-    GRN_EA["GRN External API<br/>Service"]
-
-    SE["Skills Extraction<br/>Service"]
 
     TBB_TC -->|REST / HTTP| TBB_EA
     TBB_EA -->|JDBC / SSL| TBB_ADB
