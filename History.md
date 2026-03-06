@@ -26,9 +26,8 @@ flowchart TB
 ## V1
 ```mermaid
 flowchart TB
-  subgraph AWS["AWS Cloud (Account: TBB)"]
+  subgraph AWS["AWS Cloud (Account: OPC)"]
     TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
-    TBB_DB["TBB TC database<br/>(Postgres)"]
     TBB_ADB["TBB Anon database<br/>(Aurora)"]
     TBB_EA["External API<br/>Service"]
 
@@ -39,7 +38,6 @@ flowchart TB
 
     SE["Skills Extraction<br/>Service"]
 
-    TBB_TC -->|JDBC / SSL| TBB_DB
     TBB_TC -->|REST / HTTP| SE
     TBB_TC -->|REST / HTTP| TBB_EA
     TBB_EA -->|JDBC / SSL| TBB_ADB
@@ -49,6 +47,15 @@ flowchart TB
     GRN_TC -->|REST / HTTP| GRN_EA
     GRN_EA -->|JDBC / SSL| GRN_ADB
   end
+
+  %% AWS Account: TBB
+  subgraph TBB["AWS Cloud – Account: TBB"]
+    TBB_DB["TBB TC database<br/>(Postgres)"]
+  end
+
+  %% Cross-account connections
+  OPC_TC -->|JDBC / SSL Cross-account| TBB_DB
+
 ```
 
 ## Alternate
