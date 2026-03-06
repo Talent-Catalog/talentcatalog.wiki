@@ -23,7 +23,7 @@ flowchart TB
   end
 ```
 
-## V1
+## Dual TC Server
 ```mermaid
 flowchart TB
   subgraph AWS["AWS Cloud (Account: OPC)"]
@@ -58,7 +58,7 @@ flowchart TB
 
 ```
 
-## Alternate
+## Single TC Server
 ```mermaid
 flowchart TB
   %% AWS Account: OPC
