@@ -28,7 +28,7 @@ flowchart TB
 flowchart TB
   subgraph AWS["AWS Cloud (Account: OPC)"]
 
-    TBB_EA["TBB External API<br/>Service"]
+    TBB_EA["TBB External API<br/>(driven by TBB Database)"]
     SE["Skills Extraction<br/>Service"]
     TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
     TBB_ADB["TBB Anon database<br/>(Aurora)"]
@@ -64,11 +64,11 @@ flowchart TB
   %% AWS Account: OPC
   subgraph OPC["AWS Cloud – Account: OPC"]
     TC["Talent Catalog Server<br/>(Spring Boot)"]
+    ADB["TBB Anon database<br/>(Aurora)"]
+    EA_TBB["TBB External API<br/>(driven by TBB Database)"]
     SE["Skills Extraction<br/>Service"]
-    ADB["Anon database<br/>(Aurora)"]
-    EA_TBB["External API<br/>(driven by TBB Database)"]
 
-    DB2["GRN database<br/>(Postgres)"]
+    DB2["GRN TC database<br/>(Postgres)"]
 
     TC -->|REST / HTTP| SE
     TC -->|JDBC / SSL| DB2
@@ -79,7 +79,7 @@ flowchart TB
 
   %% AWS Account: TBB
   subgraph TBB["AWS Cloud – Account: TBB"]
-    DB1["TBB database<br/>(Postgres)"]
+    DB1["TBB TC database<br/>(Postgres)"]
   end
 
   %% Cross-account connections
