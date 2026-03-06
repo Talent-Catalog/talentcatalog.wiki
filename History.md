@@ -23,6 +23,23 @@ flowchart TB
   end
 ```
 
+## V1
+```mermaid
+flowchart TB
+  subgraph AWS["AWS Cloud (Account: TBB)"]
+    TC["Talent Catalog Server<br/>(Spring Boot)"]
+    DB["TC database<br/>(Postgres)"]
+    ADB["Anon database<br/>(Aurora)"]
+    SE["Skills Extraction<br/>Service"]
+    EA["External API<br/>Service"]
+
+    TC -->|JDBC / SSL| DB
+    TC -->|REST / HTTP| SE
+    TC -->|REST / HTTP| EA
+    EA -->|JDBC / SSL| ADB
+  end
+```
+
 ## Alternate
 ```mermaid
 flowchart TB
