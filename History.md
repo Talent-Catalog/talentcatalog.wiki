@@ -34,17 +34,17 @@ flowchart TB
     TBB_ADB["TBB Anon database<br/>(Aurora)"]
 
     GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot)"]
-    GRN_EA["GRN External API<br/>Service"]
+%% GRN_EA["GRN External API<br/>Service"]
+%% GRN_ADB["GRN Anon database<br/>(Aurora)"]
     GRN_DB["GRN TC database<br/>(Postgres)"]
-    GRN_ADB["GRN Anon database<br/>(Aurora)"]
 
     TBB_TC -->|REST / HTTP| TBB_EA
     TBB_EA -->|JDBC / SSL| TBB_ADB
     TBB_TC -->|REST / HTTP| SE
 
     GRN_TC -->|REST / HTTP| SE
-    GRN_TC -->|REST / HTTP| GRN_EA
-    GRN_EA -->|JDBC / SSL| GRN_ADB
+%%GRN_TC -->|REST / HTTP| GRN_EA
+%%GRN_EA -->|JDBC / SSL| GRN_ADB
     GRN_TC -->|JDBC / SSL| GRN_DB
   end
 
