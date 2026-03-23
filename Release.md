@@ -33,6 +33,35 @@
 
 * Prior to restarting the AWS service verify that it is correctly pointing to the correct task definition for the release.
 
+**Trigger Production Image Deployment**
+
+Production image deployments for GRN and TC (TBB + OPC) are independent and manually triggered. A merge to master alone does not deploy to any production environment.
+
+How to trigger a deployment:
+
+1. Go to the [Actions tab](https://github.com/Talent-Catalog/talentcatalog/actions) of the repository
+2. Select the workflow `tc-prod-build-deploy`
+3. Click Run workflow and select the target environment from the dropdown:
+
+Option | What it deploys
+--     | --
+grn    | GRN production only (eu-west-2, ECR: grn-core:grn-prod)
+tbb    | TC production: TBB legacy prod (us-east-1) and OPC prod (eu-west-2) in a single run
+both   | GRN production and TC production (all three ECR targets)
+
+The build and test step runs first and must pass before any deploy job starts. The deploy-grn-prod and deploy-tc-prod jobs run in parallel once tests pass.
+
+Important notes:
+
+- Use grn when GRN is being released independently of TC.
+- Use tbb when releasing TC to both the TBB legacy and OPC production accounts simultaneously.
+- Use both only when GRN and TC are being released together in the same release cycle.
+- Staging deployments are unaffected and continue to trigger automatically on any push to the staging branch via tc-test-build-deploy.
+
+Future migration note: Once OPC fully replaces TBB legacy as the TC production environment, the TBB legacy deploy step will be removed from the tbb option. The Wiki will be updated at that point.
+
+
+
 **Restart AWS Production Service**
 
 * Perform the necessary steps to restart the production deployment.
