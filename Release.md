@@ -1,4 +1,5 @@
 # Release Notes
+* https://talent-catalog.github.io/talentcatalog/v250
 * https://talent-catalog.github.io/talentcatalog/v240
 * https://talent-catalog.github.io/talentcatalog/v230
 * https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_3.html
