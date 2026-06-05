@@ -110,7 +110,7 @@ flowchart TB
   end
 
   %% AWS Account: TBB
-  subgraph TBB["AWS Cloud – Account: TBB (Region N. Virginia us-east-1)"]
+  subgraph TBB["AWS Cloud – Account: TBB (AccountID: 9684-5761-3372 Region: N. Virginia us-east-1)"]
     TBB_SE["Skills Extraction<br/>Service"]
     TBB_EA["TBB External API<br/>(driven by TBB Database)"]
     TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
