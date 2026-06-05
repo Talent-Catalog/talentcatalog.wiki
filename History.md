@@ -86,6 +86,44 @@ flowchart TB
   TC -->|JDBC / SSL Cross-account| DB1
 ```
 
+## Dual TC Server - Servers and Database in same account
+```mermaid
+flowchart TB
+  subgraph AWS["AWS Cloud (Account: OPC)"]
+    GRN_SE["Skills Extraction<br/>Service"]
+
+    GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot)"]
+%% GRN_EA["GRN External API<br/>Service"]
+%% GRN_ADB["GRN Anon database<br/>(Aurora)"]
+    GRN_DB["GRN TC database<br/>(Postgres)"]
+
+    GRN_TC -->|REST / HTTP| GRN_SE
+%%GRN_TC -->|REST / HTTP| GRN_EA
+%%GRN_EA -->|JDBC / SSL| GRN_ADB
+    GRN_TC -->|JDBC / SSL| GRN_DB
+  end
+
+  %% AWS Account: TBB
+  subgraph TBB["AWS Cloud – Account: TBB"]
+    TBB_SE["Skills Extraction<br/>Service"]
+    TBB_EA["TBB External API<br/>(driven by TBB Database)"]
+    TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
+    TBB_ADB["TBB Anon database<br/>(Aurora)"]
+    TBB_DB["TBB TC database<br/>(Postgres)"]
+
+
+    TBB_TC -->|REST / HTTP| TBB_EA
+    TBB_EA -->|JDBC / SSL| TBB_ADB
+    TBB_TC -->|REST / HTTP| TBB_SE
+    TBB_TC -->|JDBC / SSL| TBB_DB
+
+  end
+
+  %% Cross-account connections
+  %%TBB_TC -->|JDBC / SSL Cross-account| TBB_DB
+
+```
+
 ***
 ***
 
