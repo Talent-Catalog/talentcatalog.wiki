@@ -135,17 +135,11 @@ flowchart TB
 ```mermaid
 flowchart TB
   subgraph AWS["AWS Cloud - Account: opc-staging AccountID: 164804461258 Region: London eu-west-2"]
-    GRN_SE["Skills Extraction<br/>Service"]
-
     GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot grn-staging)"]
-%% GRN_EA["GRN External API<br/>Service"]
-%% GRN_ADB["GRN Anon database<br/>(Aurora)"]
     GRN_DB["GRN TC database<br/>(Postgres grn-staging)"]
 
-    GRN_TC -->|REST / HTTP| GRN_SE
-%%GRN_TC -->|REST / HTTP| GRN_EA
-%%GRN_EA -->|JDBC / SSL| GRN_ADB
     GRN_TC -->|JDBC / SSL| GRN_DB
+    GRN_TC -->|REST / HTTP| TBB_SE
 
     TBB_SE["Skills Extraction<br/>Service tc-skills-extraction"]
     TBB_EA["TBB External API tc-api<br/>(driven by TBB Database)"]
