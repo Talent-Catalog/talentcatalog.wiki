@@ -87,9 +87,15 @@ flowchart TB
 ```
 
 ## Dual TC Server - Servers and Database in same account
+
+OPC has relocated its AWS account to London while the TBB account is based in the USA. Given that, connecting services across accounts adds unacceptable delays.
+
+
+
+
 ```mermaid
 flowchart TB
-  subgraph AWS["AWS Cloud (Account: OPC)"]
+  subgraph AWS["AWS Cloud - Account: OPC (Region London)"]
     GRN_SE["Skills Extraction<br/>Service"]
 
     GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot)"]
@@ -104,7 +110,7 @@ flowchart TB
   end
 
   %% AWS Account: TBB
-  subgraph TBB["AWS Cloud – Account: TBB"]
+  subgraph TBB["AWS Cloud – Account: TBB (Region N. Virginia us-east-1)"]
     TBB_SE["Skills Extraction<br/>Service"]
     TBB_EA["TBB External API<br/>(driven by TBB Database)"]
     TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
