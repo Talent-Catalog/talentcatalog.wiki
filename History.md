@@ -91,7 +91,7 @@ flowchart TB
 OPC has relocated its AWS account to London while the TBB account is based in the USA. Given that, connecting services across accounts adds unacceptable delays.
 
 
-
+### Production
 
 ```mermaid
 flowchart TB
@@ -130,6 +130,37 @@ flowchart TB
 
 ```
 
+### Staging
+
+```mermaid
+flowchart TB
+  subgraph AWS["AWS Cloud - Account: OPC (Region London)"]
+    GRN_SE["Skills Extraction<br/>Service"]
+
+    GRN_TC["GRN Talent Catalog Server<br/>(Spring Boot)"]
+%% GRN_EA["GRN External API<br/>Service"]
+%% GRN_ADB["GRN Anon database<br/>(Aurora)"]
+    GRN_DB["GRN TC database<br/>(Postgres)"]
+
+    GRN_TC -->|REST / HTTP| GRN_SE
+%%GRN_TC -->|REST / HTTP| GRN_EA
+%%GRN_EA -->|JDBC / SSL| GRN_ADB
+    GRN_TC -->|JDBC / SSL| GRN_DB
+
+    TBB_SE["Skills Extraction<br/>Service"]
+    TBB_EA["TBB External API<br/>(driven by TBB Database)"]
+    TBB_TC["TBB Talent Catalog Server<br/>(Spring Boot)"]
+    TBB_ADB["TBB Anon database<br/>(Aurora)"]
+    TBB_DB["TBB TC database<br/>(Postgres)"]
+
+
+    TBB_TC -->|REST / HTTP| TBB_EA
+    TBB_EA -->|JDBC / SSL| TBB_ADB
+    TBB_TC -->|REST / HTTP| TBB_SE
+    TBB_TC -->|JDBC / SSL| TBB_DB
+  end
+
+```
 ***
 ***
 
