@@ -48,6 +48,35 @@ click on "Update" and check "Force deployment".
 There is no downtime for users.
 The old version is used until the new version is fully deployed.
 
+# Rebooting a Redis Node in AWS ElastiCache
+
+How to reboot a Redis node in AWS ElastiCache? The same process can be used for any environment (for example, **staging** or **production**).
+
+> **Note:** Rebooting a Redis node may briefly interrupt connectivity. Perform this action only when necessary and notify the team if required.
+
+### Reboot Procedure
+
+1. Sign in to the **AWS Management Console**.
+2. Navigate to **ElastiCache**.
+3. Select the appropriate **AWS Region**.
+4. In the left navigation menu, select **Redis OSS**.
+5. Open the Redis cluster you want to manage.
+6. Under **Node/Shards**, select the Redis node you want to reboot.
+7. Verify that you have selected the correct node.
+8. Click **Actions**.
+9. Select **Reboot node**.
+10. Confirm the reboot.
+
+### Example
+
+### Production
+
+| Setting | Value |
+|---------|-------|
+| Cluster | `tc-prod-cache` |
+| Node | `tc-prod-cache-003` |
+| Role | `Primary` |
+
 # Configuration
 
 In general we use default configuration values. This section documents changes we have made to the default configuration.
