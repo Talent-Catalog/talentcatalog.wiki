@@ -95,7 +95,79 @@ See https://v17.angular.io/guide/testing-services
 ## Spring Unit Testing
 ???
 
+## End-to-End (E2E) Testing
 
+Talent Catalog uses [[Playwright](https://playwright.dev/)](https://playwright.dev/) for end-to-end testing of critical user journeys in a real browser environment.
+
+E2E testing is currently implemented in the **Candidate Portal**.
+
+### Location
+
+The Playwright configuration and tests are located under:
+
+```text
+ui/candidate-portal/
+├── playwright.config.ts
+└── playwright-tests/
+```
+
+New Candidate Portal E2E tests should be added under `playwright-tests/` and grouped by feature.
+
+### Running E2E Tests Locally
+
+From the Candidate Portal directory:
+
+```bash
+cd ui/candidate-portal
+npm install
+npm run e2e:install
+```
+
+Create the local E2E configuration:
+
+```bash
+cp .env.e2e.example .env.e2e.local
+```
+
+Update `.env.e2e.local` with the appropriate test environment URLs and dedicated test-user credentials.
+
+> `.env.e2e.local` contains environment-specific values and credentials and must not be committed.
+
+Run the complete E2E suite:
+
+```bash
+npm run e2e
+```
+
+Useful commands:
+
+```bash
+npm run e2e:ui       # Playwright UI mode
+npm run e2e:headed   # Run with visible browsers
+npm run e2e:debug    # Debug tests
+npm run e2e:report   # Open the latest HTML report
+```
+
+### Browser Coverage
+
+The Playwright configuration includes:
+
+* Chrome
+* Firefox
+* WebKit / Safari
+* Android emulation
+* iPhone emulation
+* iPad emulation
+
+### Adding E2E Tests
+
+When adding E2E coverage:
+
+* Focus on important user journeys rather than duplicating unit tests.
+* Prefer user-facing Playwright locators such as `getByRole()`, `getByLabel()` and `getByText()`.
+* Reuse existing fixtures, authentication setup and page objects where appropriate.
+* Keep tests independent and avoid relying on execution order.
+* Never commit test credentials or environment-specific secrets.
 
 # Integration Testing in Talent Catalog (TC)
 
