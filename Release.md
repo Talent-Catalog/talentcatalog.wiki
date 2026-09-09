@@ -7,6 +7,8 @@
 * https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_3.html
 * https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_2.html
 * https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_1.html
+* https://talent-catalog.github.io/talentcatalog/release_notes_v2_2_0.html
+* https://talent-catalog.github.io/talentcatalog/release_notes_v2_1_0.html
 
 # Release Runbook
 
