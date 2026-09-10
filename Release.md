@@ -28,6 +28,10 @@
 
 * Organise mob testing session(s) to evaluate the new features and changes in the staging environment.
 
+**Complete Pre-release actions**
+
+* Check and execute any pre-release tasks in the Release Planning task list.
+
 ## Release
 
 **Merge Staging Branch into Master**
