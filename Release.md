@@ -44,7 +44,7 @@
 
 **Trigger Production Image Deployment**
 
-Production image deployments for GRN and TC (TBB + OPC) are independent and manually triggered. A merge to master alone does not deploy to any production environment.
+Production image deployments for GRN and TC (TBB + OPC) are independent and manually triggered. A merge to master alone builds the image but does not deploy to any production environment.
 
 How to trigger a deployment:
 
