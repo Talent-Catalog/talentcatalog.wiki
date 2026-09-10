@@ -75,7 +75,7 @@ Future migration note: Once OPC fully replaces TBB legacy as the TC production e
 
 **Restart AWS Production Service**
 
-* Perform the necessary steps to restart the production deployment.
+* Perform the necessary steps to restart the production deployment for all the services that are being updated.
 * Check the Release Planning task list for any post-release, system-admin or translation actions that need to be performed before users are notified. If so, action these.
 * Notify users that the service has been (successfully) restarted.
 
