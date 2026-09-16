@@ -44,11 +44,8 @@
 
 **Trigger Production Image Deployment**
 
-Production image deployments for GRN and TC (TBB + OPC) are independent and manually triggered. A merge to master alone builds the image but does not deploy to any production environment.
-
-A current bug in the build and deploy workflow means that after the build you will not be given options for which environment to deploy on to. To work around this:
-
-Cancel the auto workflow and trigger a build and deployment manually:
+Production image deployments for GRN and TC (TBB + OPC) are independent and manually triggered.
+Use the production workflow dispatch to run build, test, and deployment in one flow:
 
 1. Go to the [Actions tab](https://github.com/Talent-Catalog/talentcatalog/actions) of the repository
 2. Select the workflow `tc-prod-build-deploy`
