@@ -202,6 +202,10 @@ Once the cherry-picked changes have been tested and validated in the **hotfix br
 
 In IntelliJ, switch to the `master` branch, use the **Merge** option from the Git menu to merge the hotfix branch, and then **Push** the changes to the remote repository.
 
+## Merge master into staging
+
+Since the fix originally came from staging, the code is already there. However it is good to merge master back into staging. Otherwise the two branches commit history will diverge.
+
 
 # Applying Hot-fixes as Patches
 
