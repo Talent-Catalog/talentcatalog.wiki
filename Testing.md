@@ -1,99 +1,218 @@
-# Unit Testing
-Terminology: stubs, spies, mocks etc - see https://martinfowler.com/bliki/TestDouble.html
-## Angular Unit Testing
+## Angular unit tests (Vitest)
 
-To run all tests go to the root of the Angular code and type
-```
-  ng test
-```
+Talent Catalog uses [Vitest](https://vitest.dev/) through Angular's supported `@angular/build:unit-test` builder for unit tests in all three Angular portals. These tests cover components, services, pipes, directives and other frontend logic without starting the application server or a full browser.
 
-See more on : 
-[Unit Test Guide for Talent Catalog Admin Portal](https://docs.google.com/document/d/1G0jvkf6vhl8FY9UPv1qIlZ7Kz_COBYpe/edit?usp=sharing&ouid=103371042357070995237&rtpof=true&sd=true)
+| Portal | Workspace |
+| --- | --- |
+| Admin | `ui/admin-portal` |
+| Candidate | `ui/candidate-portal` |
+| Public | `ui/public-portal` |
 
-See https://v17.angular.io/guide/testing
+The previous Karma/Jasmine runner was replaced in TC-1610 ([PR #3999](https://github.com/Talent-Catalog/talentcatalog/pull/3999)). See the [migration report](https://github.com/Talent-Catalog/talentcatalog/blob/staging/docs/testing/karma-jasmine-to-vitest.md) for the technical changes, baseline comparison and migration-specific compatibility notes.
 
-It uses Jasmine: https://jasmine.github.io/.
+### Prerequisites
 
-For doc on methods see https://jasmine.github.io/api/5.2/jasmine
-## Disabling tests
+1. Use the Node version specified in the repository's `.nvmrc`. From the repository root, if using nvm:
 
-### Use xit() or xdescribe() to Skip Specific Tests (Default generated tests)
-You can skip specific test cases or test suites by prefixing them with x:
+   ```bash
+   nvm install
+   nvm use
+   node --version
+   ```
 
-* xit(): Skips a specific test.
-* xdescribe(): Skips an entire suite of tests.
+2. Install dependencies from the root of the portal you want to test. For example:
 
+   ```bash
+   cd ui/admin-portal
+   npm ci
+   ```
 
-## Tests failing for strange reasons?
-Mostly tests will fail because your logic has changed and a test does not get what it expects.
+Repeat the dependency installation in each portal that you work on. `npm ci` uses the committed lockfile and is also used in CI. Use the project's local Angular CLI through npm scripts or `npx ng` rather than relying on a globally installed CLI. No separate Chrome installation or `CHROME_BIN` setting is required for the normal jsdom-based unit-test suite.
 
-But sometimes a test will fail because you have added new dependencies to your component, or you are calling new methods that the test calls. 
-Then you can get strange errors. Here are some examples and possible fixes:
+### Running tests locally
 
-### _"NullInjectorError: No provider for HttpClient!"_
+Run the following commands from the relevant portal workspace (for example, `ui/admin-portal`). The same commands work for all three portals.
 
-You need to add an import into TestBed for something that your component depends on. For example, HttpClientTestingModule in this case.
+| Task | Command |
+| --- | --- |
+| Run tests once | `npm test -- --watch=false` |
+| Run tests in watch mode | `npm test -- --watch=true` |
+| Run all tests with coverage | `npm run test:coverage` |
+| Run once without coverage | `npm test -- --watch=false --coverage=false` |
+| Run a specific file or glob | `npm test -- --watch=false --include="<path-or-glob>"` |
+| Show Angular's test options | `npx ng test --help` |
 
-`    await TestBed.configureTestingModule({
-      declarations: [ ChatsWithPostsComponent, ChatsComponent, ViewChatPostsComponent, ViewPostComponent, CreateUpdatePostComponent ],
-      imports: [HttpClientTestingModule...]
-      })
-`
+For example, from `ui/admin-portal`:
 
-### _"Error: NG0302: The pipe 'translate' could not be found"_
-You need to add TranslateModule.forRoot({}) to your imports
-
-### _"Fixing ERROR: ['NG0303: Can't bind to]"_
-This can be fixed by:
-Adding schemas: [ CUSTOM_ELEMENTS_SCHEMA ] to every component or module 
-[More details](https://stackoverflow.com/questions/39428132/custom-elements-schema-added-to-ngmodule-schemas-still-showing-error)
-### _"Null config"_
-Some modules don't handle null configs. Then you need to pass them an empty config. For example, if your component uses Local Storage, you need to configure it in the TestBed imports with an empty config. 
-For example add ```LocalStorageModule.forRoot({})``` to the TestBed configuration imports.
-
-### _"TypeError: this.chatService.combineChatReadStatuses is not a function"_
-You have added a new method to a mocked up object (ChatService in this example) which is called during the test.
-You need to add the method to the mocked up methods.
-
-For example:
-
-`
-chatService = jasmine.createSpyObj('ChatService', ['combineChatReadStatuses',...])
-`
-
-## Testing components
-https://v17.angular.io/guide/testing-components-basics
-
-and
-
-https://v17.angular.io/guide/testing-components-scenarios
-
-For most of our components (which use services) look at https://v17.angular.io/guide/testing-components-scenarios#component-with-a-dependency
-
-## HTTP Testing
-
-### Overview
-HttpTestingModule needs to be imported into your test if you are testing something that uses HttpClient. Otherwise you get an error like "NullInjectorError: No provider for HttpClient!" (see above).
-
-You also need to inject an HttpTestingController - typically named something like "httpMock". 
-
-Then HTTPClient calls like GET, POST etc will get intercepted by httpMock - and you can check what gets actually sent with code like:
-```
-    const req = httpMock.expectOne(`${apiUrl}?page=0&size=20`);
-    expect(req.request.method).toBe('GET');
-```
-and you can simulate the data coming back in response to the request with code like
-```
-    req.flush(mockDefinitions);
+```bash
+npm test -- --watch=false --include="src/app/components/account/change-password/change-password.component.spec.ts"
 ```
 
-See https://v17.angular.io/guide/http-test-requests
+Or, to run a group of related files:
 
-### Testing Services
-See https://v17.angular.io/guide/testing-services
+```bash
+npm test -- --watch=false --include="src/app/components/account/**/*.spec.ts"
+```
 
-## Spring Unit Testing
-???
+Paths and globs are relative to the current portal's workspace. Keep globs quoted so the shell does not expand them before Angular receives them. Press `Ctrl+C` to stop watch mode. Candidate and Public enable coverage in their test target, so pass `--coverage=false` when you do not need the extra instrumentation. Admin generates coverage when requested explicitly.
+
+#### Run all three suites
+
+From the repository root, with dependencies installed (or install them as shown below):
+
+```bash
+for portal in admin-portal candidate-portal public-portal; do
+  (cd "ui/$portal" && npm ci && npm run test:coverage) || exit 1
+done
+```
+
+This uses a subshell for each portal so that the working directory remains the repository root. It stops if any dependency installation or test command fails. These are three separate Angular workspaces, not one combined Vitest workspace.
+
+### Writing new unit tests
+
+Keep unit-test files alongside the corresponding source file using the `*.spec.ts` naming convention. Use the existing Angular TestBed patterns for dependency injection and component fixtures. Follow [CONTRIBUTING.md](https://github.com/Talent-Catalog/talentcatalog/blob/staging/CONTRIBUTING.md) for repository conventions and copyright headers.
+
+The test TypeScript configurations expose Vitest global test types. Use `vi` for mocking and spying, and import Vitest utilities and types as needed. A small illustrative example:
+
+```typescript
+import {describe, expect, it, vi} from 'vitest';
+import {Observable, of} from 'rxjs';
+
+interface ExampleService {
+    load: () => Observable<string>;
+}
+
+describe('service mock', () => {
+    it('returns the expected result', () => {
+        // Arrange
+        const service: ExampleService = {
+            load: vi.fn().mockReturnValue(of('ready'))
+        };
+        const result = vi.fn();
+
+        // Act
+        service.load().subscribe(result);
+
+        // Assert
+        expect(service.load).toHaveBeenCalledTimes(1);
+        expect(result).toHaveBeenCalledWith('ready');
+    });
+});
+```
+
+The example illustrates mock syntax, not a new production test to add. In a real test, inject the mock service into the component or service under test using `TestBed.configureTestingModule({providers: [...]})` and assert the observable behaviour of that unit. For a real repository example, see [ChangePasswordComponent's spec](https://github.com/Talent-Catalog/talentcatalog/blob/staging/ui/admin-portal/src/app/components/account/change-password/change-password.component.spec.ts).
+
+#### Mocking and spying
+
+```typescript
+const serviceMock = {
+    load: vi.fn().mockName('Service.load')
+};
+serviceMock.load.mockReturnValue(of('ready'));
+
+// When spying on an existing object, stub the behaviour explicitly if needed:
+const spy = vi.spyOn(serviceMock, 'load').mockReturnValue(of('updated'));
+```
+
+Use `vi.fn()` for fake dependencies and `vi.spyOn()` to observe or replace existing methods. A new `vi.spyOn()` calls the original implementation by default, unlike Jasmine's default spy behaviour. Use `.mockReturnValue()`, `.mockImplementation()`, `.mockResolvedValue()` or `.mockRejectedValue()` as appropriate. For typed service mocks, use `import type {MockedObject} from 'vitest'` where the type reflects the actual mocked object, or define a narrow type for only the methods under test.
+
+Keep each test independent. Create fresh mocks in `beforeEach` where appropriate, clean up resources and subscriptions, and do not leave fake timers or modified global APIs active. `vi.restoreAllMocks()` restores spies but does not reset standalone `vi.fn()` mocks; use fresh mocks or explicit `.mockClear()`/`.mockReset()` when appropriate.
+
+#### Angular and asynchronous testing
+
+- Continue using Angular's `TestBed`, `ComponentFixture`, `fixture.detectChanges()` and dependency-injection testing utilities. The runner initializes Angular's testing environment.
+- Prefer explicit `async`/`await`, deterministic Observables and `fixture.whenStable()` when they match the unit's behaviour. Await or return asynchronous operations and verify their result.
+- Existing Zone-based tests can use the configured Angular `fakeAsync`/`tick` integration. Do not combine that fake clock with `vi.useFakeTimers()` in the same test without verifying compatibility. Restore real timers after tests that use Vitest fake timers.
+- Where a spec configures HTTP testing itself, register `provideHttpClient(...)` before `provideHttpClientTesting()` and verify outstanding requests with `HttpTestingController` as appropriate. Be aware of the Candidate Portal's shared providers before duplicating configuration.
+- Assert actual user-visible or service behaviour. Do not remove assertions, catch and ignore unexpected errors, or skip tests merely to make CI green.
+
+### Test configuration and shared setup
+
+Each portal contains its own `angular.json`, `tsconfig.spec.json`, `package.json` and `package-lock.json`. The Angular test builder configures Vitest, jsdom and coverage. Use `npm test`/`npx ng test`, not a bare `vitest` command that bypasses Angular's configuration.
+
+| Portal | Setup and configuration |
+| --- | --- |
+| Admin | [`test-setup.ts`](https://github.com/Talent-Catalog/talentcatalog/blob/staging/ui/admin-portal/src/test-setup.ts) and [`test-global-custom-elements.ts`](https://github.com/Talent-Catalog/talentcatalog/blob/staging/ui/admin-portal/src/test-global-custom-elements.ts): shared TC component stubs, Zone change detection, storage, document commands and Blob URL compatibility. |
+| Candidate | [`test-setup.ts`](https://github.com/Talent-Catalog/talentcatalog/blob/staging/ui/candidate-portal/src/test-setup.ts): routing, translation, HTTP testing, local storage and common DOM API compatibility helpers. |
+| Public | Angular test bootstrap and its testing build configuration; no custom global `setupFiles` entry at the migration snapshot. |
+
+Do not import test setup files or mocks into production code. Before adding a global shim or shared stub, check whether the existing setup already supplies the required behaviour. Prefer a scoped mock inside the test when the requirement is specific to a single unit. All three testing build targets retain `zone.js/testing` and `zone.js/plugins/vitest-patch` for existing Zone-based tests.
+
+### Coverage reports
+
+Run this from the portal workspace:
+
+```bash
+npm run test:coverage
+```
+
+The runner prints a summary in the terminal and generates HTML and LCOV reports under `coverage/<portal>/`. For example:
+
+| Portal | LCOV report (from repository root) |
+| --- | --- |
+| Admin | `ui/admin-portal/coverage/admin-portal/lcov.info` |
+| Candidate | `ui/candidate-portal/coverage/candidate-portal/lcov.info` |
+| Public | `ui/public-portal/coverage/public-portal/lcov.info` |
+
+To review coverage locally, open the generated HTML report (typically `coverage/<portal>/index.html`) in a browser. On macOS, from `ui/admin-portal`:
+
+```bash
+open coverage/admin-portal/index.html
+```
+
+The HTML report shows covered and uncovered statements, branches, functions and lines. Use it to identify meaningful gaps in the changed code. CI uploads the LCOV reports to [Codecov](https://codecov.io/gh/Talent-Catalog/talentcatalog) using the separate portal flags. Do not commit generated coverage reports.
+
+### Continuous integration (CI)
+
+GitHub Actions runs the relevant portal suite when portal files, its workflow, `.nvmrc` or `codecov.yml` change on a pull request to `staging`/`master` or a push to `staging`.
+
+| Portal | Workflow |
+| --- | --- |
+| Admin | [tc-admin-portal-test.yml](https://github.com/Talent-Catalog/talentcatalog/blob/staging/.github/workflows/tc-admin-portal-test.yml) |
+| Candidate | [tc-candidate-portal-test.yml](https://github.com/Talent-Catalog/talentcatalog/blob/staging/.github/workflows/tc-candidate-portal-test.yml) |
+| Public | [tc-public-portal-test.yml](https://github.com/Talent-Catalog/talentcatalog/blob/staging/.github/workflows/tc-public-portal-test.yml) |
+
+Each workflow uses the pinned Node version, `npm ci`, and `npm run test:coverage` with `CI=true`. Codecov uploads use the configured portal flag and fail the workflow on upload errors. [`codecov.yml`](https://github.com/Talent-Catalog/talentcatalog/blob/staging/codecov.yml) defines the existing reporting configuration; its project and patch statuses are informational, not newly introduced enforced coverage thresholds. The workflows try to archive coverage/test result files on failure when those files exist.
+
+Before opening a PR, run the unit tests for the affected portal. Run all three suites when modifying shared testing infrastructure. Review failing tests, unexpected unhandled errors, skipped tests and coverage changes in the CI logs. An upload step passing means that the report was accepted for processing; check the commit on Codecov for the final displayed result when needed.
+
+### Troubleshooting
+
+| Issue | What to check |
+| --- | --- |
+| Angular CLI or dependency errors | Use the repository's `.nvmrc`, enter the correct portal directory, and run `npm ci`. Check `npx ng test --help` for supported options. |
+| No tests found | Check the `--include` path relative to the current portal, quote the glob, and confirm the file is under `src/` and named `*.spec.ts`. |
+| `jasmine` or `.and.returnValue` is not defined | Use `vi.fn()`, `vi.spyOn()` and `.mockReturnValue()` instead of Jasmine-only APIs. |
+| `localStorage` is undefined or inaccessible | Check the portal's test setup and the difference between `window.localStorage` and `globalThis.localStorage`. Avoid changing production storage code simply to satisfy the test DOM. |
+| `matchMedia`, `scrollIntoView`, `ImageData`, `URL.createObjectURL`, media or canvas APIs fail | Check existing test-only shims; mock the required API locally when appropriate. jsdom does not implement all browser features. Use a real-browser Playwright test for genuine rendering/media behaviour. |
+| Angular duplicate component/pipe matching (for example, NG0300 or NG0313) | Inspect shared TestBed setup and test-local declarations/imports. Do not declare a real component or pipe alongside a conflicting stub. |
+| Zone/fakeAsync or ProxyZone errors | Run through Angular's test builder, check the testing target and Zone polyfills, and avoid combining conflicting timer mechanisms. |
+| Tests pass individually but fail together | Check shared mocks, timers, storage, subscriptions and asynchronous work. Restore spies and global state; reproduce with the full suite. |
+| Unhandled errors despite passing assertions | Await asynchronous operations, provide appropriate Observable success/error responses and complete pending HTTP requests. Inspect the stack trace; do not suppress unexpected errors. |
+| Missing LCOV / Codecov failures | Run the coverage script, check the expected `coverage/<portal>/lcov.info` path and inspect the Codecov upload step. Check CI's secret/configuration through the maintainers; never commit tokens. |
+
+When investigating failures, start with the exact spec using `--include`, inspect the first relevant stack trace, reproduce with watch mode, and finally rerun the full suite with coverage. In IntelliJ, use an npm run configuration for the relevant portal and add the Angular CLI test arguments as needed.
+
+### Unit tests versus end-to-end tests
+
+Vitest is used for frontend unit tests. It does not replace real-browser end-to-end tests or prove that a feature works in Safari, Chrome, Firefox or on mobile devices. The Candidate Portal's Playwright scripts and tests remain separate under `ui/candidate-portal/playwright-tests/`.
+
+For Candidate Portal E2E, from `ui/candidate-portal`:
+
+```bash
+npm run e2e:install
+npm run e2e
+```
+
+Follow the existing E2E setup, authentication and test-environment instructions elsewhere on this Wiki before running the suite. Backend and performance testing are also separate; retain the existing documentation for those workflows.
+
+### Further reading
+
+- [Angular testing documentation](https://angular.dev/guide/testing)
+- [Vitest documentation](https://vitest.dev/guide/)
+- [Vitest mocking guide](https://vitest.dev/guide/mocking.html)
+- [TC-1610 migration report](https://github.com/Talent-Catalog/talentcatalog/blob/staging/docs/testing/karma-jasmine-to-vitest.md)
+- [Legacy Protractor to Playwright migration](https://github.com/Talent-Catalog/talentcatalog/blob/staging/docs/testing/legacy-protractor-to-playwright.md)
 
 ## End-to-End (E2E) Testing
 
