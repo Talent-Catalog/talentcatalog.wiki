@@ -253,3 +253,43 @@ Once the patch is applied, in IntelliJ, go to the **Commit** window, write your 
 
 After testing the patch, merge the hotfix into `master` to deploy to production, and into `staging` to ensure the fix is included in future releases —- just as with any other hotfix process.
 
+Paste this into the production migration issue.
+
+# Show a maintenance page on the production load balancer
+
+This returns a maintenance page for every request to `https://tctalent.org/` and stops those requests reaching the application. It does not stop the running tasks, so the database stays in use until the ECS service desired count is set to 0.
+
+Do this in the OPC production account, region `eu-west-2`. The load balancer is `tc-server-opc-prod`.
+
+## Turn the page on
+
+1. Open the EC2 console and go to **Load Balancers**.
+2. Select `tc-server-opc-prod`.
+3. On the **Listeners and rules** tab, select the text **HTTPS:443** to open that listener. Do not add the rule to HTTP:80. Port 80 only redirects to port 443.
+4. On the **Rules** tab, choose **Add rule**.
+5. Add a condition: **Path**, value matching, path `/*`.
+6. For the routing action, choose **Return fixed response**.
+   - Response code: `503`
+   - Content type: `text/html`
+   - Response body, under 1024 characters:
+
+```html
+<html><body><h1>Talent Catalog is temporarily unavailable</h1><p>We are performing scheduled maintenance. Please try again later.</p></body></html>
+```
+
+7. Choose **Next**. Set the priority field on this page. Enter `1`.
+8. Choose **Next**, then **Create**.
+
+Priority `1` is evaluated before the listener's default rule, which has no priority and always runs last. That default rule is what normally forwards traffic to the tasks.
+
+9. Open `https://tctalent.org/` and confirm the maintenance page is shown.
+
+The rule exists only in the console. A normal Terraform apply does not remove it.
+
+## Turn the page off
+
+1. Open the same **HTTPS:443** listener on `tc-server-opc-prod`.
+2. On the **Rules** tab, select the maintenance rule.
+3. Choose **Actions**, then **Delete rules**, and confirm.
+
+Requests then follow the default rule again and reach the application. Confirm `https://tctalent.org/` loads the site.
